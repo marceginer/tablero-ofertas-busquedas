@@ -4,12 +4,13 @@ import Link from "next/link";
 import { ingresar } from "@/app/acciones/auth";
 import Enviar from "@/components/Enviar";
 import Mensaje from "@/components/Mensaje";
+import AvisoEnlace from "./AvisoEnlace";
 
-export default function FormIngresar({ next, errorEnlace }: { next: string; errorEnlace: boolean }) {
+export default function FormIngresar({ next, aviso }: { next: string; aviso: "verificado" | "enlace" | null }) {
   const [estado, accion] = useActionState(ingresar, undefined);
   return (
     <form action={accion} className="flex flex-col gap-4" noValidate={false}>
-      {errorEnlace && <p className="alert alert-error">El enlace no es válido o expiró. Probá de nuevo.</p>}
+      <AvisoEnlace inicial={aviso} />
       <input type="hidden" name="next" value={next} />
       <div>
         <label htmlFor="email" className="label">Email</label>

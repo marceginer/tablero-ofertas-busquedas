@@ -6,17 +6,25 @@ export async function GET(request: NextRequest) {
   const { searchParams, origin } = new URL(request.url);
   const nextParam = searchParams.get("next") ?? "/";
   const next = nextParam.startsWith("/") && !nextParam.startsWith("//") ? nextParam : "/";
-  const supabase = await createClient();
+  const esRecuperacion = next === "/nueva-clave" || searchParams.get("type") === "recovery";
 
+  // Supabase informa errores de verificación (enlace vencido o ya usado) en la query.
+  if (searchParams.get("error") || searchParams.get("error_description")) {
+    return NextResponse.redirect(`${origin}${esRecuperacion ? "/recuperar" : "/ingresar"}?error=enlace`);
+  }
+
+  const supabase = await createClient();
   const code = searchParams.get("code");
   const tokenHash = searchParams.get("token_hash");
   const type = searchParams.get("type") as EmailOtpType | null;
 
-  let error: unknown = null;
-  if (code) ({ error } = await supabase.auth.exchangeCodeForSession(code));
-  else if (tokenHash && type) ({ error } = await supabase.auth.verifyOtp({ type, token_hash: tokenHash }));
-  else error = true;
+  let ok = false;
+  if (tokenHash && type) ok = !(await supabase.auth.verifyOtp({ type, token_hash: tokenHash })).error;
+  else if (code) ok = !(await supabase.auth.exchangeCodeForSession(code)).error;
 
-  if (error) return NextResponse.redirect(`${origin}/ingresar?error=enlace`);
-  return NextResponse.redirect(`${origin}${next}`);
+  if (ok) return NextResponse.redirect(`${origin}${next}`);
+  // Sin sesión: el enlace se abrió en otro navegador/dispositivo. Supabase ya confirmó el email
+  // antes de redirigir, así que se pide ingresar con la contraseña. Para recuperación hace falta sesión.
+  if (esRecuperacion) return NextResponse.redirect(`${origin}/recuperar?error=dispositivo`);
+  return NextResponse.redirect(`${origin}/ingresar?verificado=1`);
 }
