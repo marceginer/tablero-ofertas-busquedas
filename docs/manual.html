@@ -1,0 +1,190 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Manual de usuario</title>
+<style>
+@page { size: A4; margin: 18mm 16mm 20mm; }
+body { font: 10.5pt/1.55 "Geist", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color: #111; }
+h1 { font-size: 30pt; letter-spacing: -0.03em; margin: 0 0 6pt; line-height: 1.05; }
+h2 { font-size: 16pt; letter-spacing: -0.01em; margin: 0 0 8pt; padding-top: 4pt; border-top: 1px solid #ddd; break-after: avoid; }
+h3 { font-size: 11.5pt; margin: 14pt 0 4pt; break-after: avoid; }
+.eyebrow { font: 8pt ui-monospace, Menlo, monospace; letter-spacing: .14em; text-transform: uppercase; color: #666; }
+.cap { break-before: page; }
+img { width: 100%; border: 1px solid #ddd; border-radius: 4pt; margin: 6pt 0 2pt; }
+img.movil { width: 46%; display: inline-block; margin-right: 3%; vertical-align: top; }
+figure { margin: 0 0 10pt; break-inside: avoid; } figcaption { font-size: 8.5pt; color: #666; }
+ol, ul { padding-left: 16pt; } li { margin: 2pt 0; }
+table { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin: 6pt 0; }
+th, td { border: 1px solid #ddd; padding: 4pt 6pt; text-align: left; vertical-align: top; } th { background: #f5f5f5; }
+.nota { border: 1px solid #ccc; border-left: 3pt solid #111; padding: 6pt 8pt; margin: 8pt 0; font-size: 9.5pt; break-inside: avoid; }
+.chip { font: 700 8pt ui-monospace, monospace; letter-spacing: .1em; padding: 1pt 4pt; border-radius: 2pt; }
+.of { color: #0b7a5c; background: #e8f6f1; } .bu { color: #7a3ddc; background: #f2ecfd; }
+.portada { height: 240mm; display: flex; flex-direction: column; justify-content: space-between; }
+.toc li { margin: 3pt 0; }
+</style></head><body>
+
+<section class="portada">
+  <div><p class="eyebrow">Manual de usuario · Versión 1.0 · Diciembre 2026</p>
+  <h1>Tablero de Ofertas<br>y Búsquedas</h1>
+  <p style="font-size:13pt;color:#555;max-width:120mm">Guía para usuarios y administradores: registro, búsqueda, publicaciones, contacto entre usuarios y gestión de rubros.</p></div>
+  <div>
+    <p class="eyebrow">Contenido</p>
+    <ol class="toc">
+      <li>Qué es el tablero</li><li>Crear una cuenta e ingresar</li><li>Buscar en el tablero</li>
+      <li>Ver una publicación y contactar</li><li>Publicar</li><li>Gestionar mis publicaciones</li>
+      <li>Mi perfil y privacidad</li><li>Denunciar una publicación</li><li>Administración</li>
+      <li>Cookies, privacidad y términos</li><li>Uso desde el celular</li><li>Preguntas frecuentes</li>
+    </ol>
+  </div>
+</section>
+
+<section class="cap">
+<h2>1. Qué es el tablero</h2>
+<p>Un sitio donde las personas publican lo que <span class="chip of">OFREZCO</span> o lo que <span class="chip bu">BUSCO</span>, organizado por rubros (Tiempo Libre, Automotores, Seguros, Gastronomía, Espectáculos, Mascotas, Cuidado de la Salud y otros que agregue el administrador). Cualquiera puede ver el tablero; para publicar y ver los datos de contacto hay que tener una cuenta.</p>
+<div class="nota"><strong>Aviso importante.</strong> El titular del sitio no se responsabiliza por ninguna transacción entre las partes. El sitio no cobra, no intermedia pagos ni garantiza operaciones. Este aviso figura al pie de todas las páginas.</div>
+<table><tr><th>Rol</th><th>Qué puede hacer</th></tr>
+<tr><td>Visitante</td><td>Ver y buscar publicaciones. No ve teléfono ni email.</td></tr>
+<tr><td>Usuario registrado</td><td>Todo lo anterior + ver contactos, publicar, editar, cambiar estado y eliminar <em>sus</em> publicaciones, denunciar.</td></tr>
+<tr><td>Administrador</td><td>Todo lo anterior + gestionar rubros, atributos, usuarios administradores, configuración del sitio y ocultar publicaciones denunciadas. <strong>No</strong> puede editar, cambiar el estado ni borrar publicaciones ajenas.</td></tr></table>
+<figure><img src="jpg/01-tablero.jpg"><figcaption>Portada del tablero.</figcaption></figure>
+</section>
+
+<section class="cap">
+<h2>2. Crear una cuenta e ingresar</h2>
+<ol>
+<li>Tocá <strong>Ingresar → Crear cuenta</strong> (o andá a <em>/registro</em>).</li>
+<li>Completá email, contraseña, nombre, teléfono, ciudad y barrio. El nombre del negocio es opcional. <strong>No se pide dirección exacta.</strong></li>
+<li>Aceptá los Términos y la Política de privacidad y tocá <strong>Crear cuenta</strong>.</li>
+<li>Abrí el email de confirmación y hacé clic en el enlace. Hasta confirmarlo no vas a poder ingresar.</li>
+</ol>
+<h3>Requisitos de la contraseña</h3>
+<ul><li>Entre 10 y 72 caracteres, con letras y números.</li><li>No puede contener tu email.</li><li>No puede haber aparecido en filtraciones de datos conocidas (se verifica de forma anónima con HaveIBeenPwned).</li></ul>
+<p>Cada email puede registrarse una sola vez. Si lo intentás de nuevo, el sistema avisa «Ese email ya está registrado».</p>
+<h3>Olvidé mi contraseña</h3>
+<p>En <strong>Ingresar</strong>, tocá <strong>Olvidé mi contraseña</strong>, escribí tu email y seguí el enlace que recibís para crear una nueva.</p>
+<figure><img src="jpg/03-registro.jpg" style="width:70%"><figcaption>Formulario de registro con los requisitos de contraseña.</figcaption></figure>
+</section>
+
+<section class="cap">
+<h2>3. Buscar en el tablero</h2>
+<ul>
+<li><strong>Palabras clave:</strong> se buscan en el título y la descripción («cabaña pileta», «Corolla»). Admite comillas para frases exactas y el signo menos para excluir (<em>auto -usado</em>).</li>
+<li><strong>Ciudad:</strong> filtra por coincidencia parcial.</li>
+<li><strong>Rubros:</strong> fila de botones debajo del buscador.</li>
+<li><strong>Todo / Ofrecen / Buscan:</strong> filtra por tipo de publicación.</li>
+<li>Por defecto se ocultan las publicaciones vendidas, no disponibles, bloqueadas y vencidas. Tocá <strong>Incluir vendidas y vencidas</strong> para verlas.</li>
+</ul>
+<p>Los filtros quedan en la dirección de la página: podés copiar el enlace y compartir una búsqueda.</p>
+<figure><img src="jpg/02-busqueda.jpg"><figcaption>Resultado de buscar «pileta».</figcaption></figure>
+</section>
+
+<section class="cap">
+<h2>4. Ver una publicación y contactar</h2>
+<p>La ficha muestra fotos, precio, descripción, detalles del rubro, fechas y zona aproximada (ciudad y barrio).</p>
+<ul><li><strong>Sin sesión:</strong> aparece «Ingresar para ver el contacto».</li>
+<li><strong>Con sesión:</strong> se ven teléfono, email, web y el botón <strong>Escribir por WhatsApp</strong>.</li></ul>
+<figure><img src="jpg/05-detalle-anonimo.jpg"><figcaption>Ficha vista por un visitante sin sesión.</figcaption></figure>
+</section>
+
+<section class="cap">
+<h2>5. Publicar</h2>
+<ol>
+<li>Tocá <strong>Publicar</strong> (botón negro arriba a la derecha).</li>
+<li><strong>01 · Qué publicás:</strong> elegí Ofrezco o Busco, el rubro, el título y la descripción.</li>
+<li><strong>02 · Detalles:</strong> aparecen los campos que el administrador definió para ese rubro. Los marcados con <strong>*</strong> son obligatorios. Ejemplo en Automotores: marca, modelo, año, kilometraje y combustible son obligatorios; color, puertas, transmisión y condición, opcionales.</li>
+<li><strong>03 · Precio, fechas y zona:</strong> precio y moneda, o marcá «A convenir». Fechas desde/hasta opcionales: pasada la fecha «hasta», la publicación figura como <em>Vencida</em>. Ciudad y barrio se completan con los de tu perfil.</li>
+<li><strong>04 · Fotos:</strong> hasta 5 (JPG, PNG o WebP). Se reducen y comprimen automáticamente antes de subir.</li>
+<li>Tocá <strong>Publicar</strong>.</li>
+</ol>
+<div class="nota">Si falta un dato obligatorio o un valor no es válido, aparece un mensaje en rojo y <strong>lo que escribiste se conserva</strong>. Límite antispam: 20 publicaciones nuevas por día por usuario.</div>
+<figure><img src="jpg/06-publicar.jpg"><figcaption>Formulario de publicación para el rubro Automotores.</figcaption></figure>
+</section>
+
+<section class="cap">
+<h2>6. Gestionar mis publicaciones</h2>
+<p>En <strong>Mis publicaciones</strong> o en la ficha de cada publicación tuya:</p>
+<table><tr><th>Acción</th><th>Cómo</th></tr>
+<tr><td>Cambiar estado</td><td>Selector: Disponible, Reservado, Bloqueado, Vendido / Concretado, No disponible. Se guarda al instante.</td></tr>
+<tr><td>Editar</td><td>Botón <strong>Editar</strong>: modificar textos, atributos, fechas y fotos (agregar o quitar).</td></tr>
+<tr><td>Eliminar</td><td>Botón <strong>Eliminar</strong> y confirmar. Se borran la publicación y sus fotos. No se puede deshacer.</td></tr></table>
+<p><strong>Solo quien creó la publicación</strong> puede cambiar su estado, editarla o eliminarla. Esta regla la aplica la base de datos, no solo la pantalla.</p>
+<p>Si un administrador oculta una publicación tuya, vas a ver la etiqueta «Oculta por moderación» y el motivo.</p>
+<figure><img src="jpg/08-mis-publicaciones.jpg"></figure>
+<figure><img src="jpg/07-detalle-duena.jpg" style="width:80%"><figcaption>Opciones que solo ve quien publicó.</figcaption></figure>
+</section>
+
+<section class="cap">
+<h2>7. Mi perfil y privacidad</h2>
+<table><tr><th>Dato</th><th>Quién lo ve</th></tr>
+<tr><td>Nombre, nombre del negocio, ciudad, barrio</td><td>Todos</td></tr>
+<tr><td>Email, teléfono, WhatsApp, sitio web</td><td>Solo usuarios con sesión iniciada</td></tr>
+<tr><td>Contraseña</td><td>Nadie (se guarda cifrada)</td></tr></table>
+<p>En <strong>Mi perfil</strong> podés actualizar todos los datos excepto el email. Desde ahí también podés <strong>cambiar la contraseña</strong>. Para eliminar la cuenta, escribí al email de contacto que figura en la Política de privacidad.</p>
+<figure><img src="jpg/09-perfil.jpg" style="width:75%"></figure>
+
+<h2 style="margin-top:14pt">8. Denunciar una publicación</h2>
+<p>Con sesión iniciada, en la ficha tocá <strong>Denunciar publicación</strong>, escribí el motivo y enviá. Un administrador la revisa. Cada usuario puede denunciar una misma publicación una sola vez.</p>
+</section>
+
+<section class="cap">
+<h2>9. Administración</h2>
+<p>El menú <strong>Administración</strong> aparece solo para administradores. La cuenta <em>marceginer@gmail.com</em> es administradora desde su registro y puede dar o quitar ese permiso a otros. Siempre debe quedar al menos un administrador.</p>
+<h3>Resumen</h3><p>Contadores de usuarios, publicaciones, disponibles, denuncias pendientes y rubros activos.</p>
+<figure><img src="jpg/10-admin-resumen.jpg"></figure>
+<h3>Rubros</h3>
+<ul><li>Crear: nombre, descripción y orden (número menor = aparece antes).</li>
+<li><strong>Configurar</strong>: editar datos, activar/desactivar (un rubro inactivo no aparece en el tablero ni al publicar) y definir sus atributos.</li></ul>
+<figure><img src="jpg/11-admin-rubros.jpg"></figure>
+</section>
+
+<section class="cap">
+<h3>Atributos de un rubro</h3>
+<p>Para cada atributo del catálogo elegí: <strong>No corresponde</strong> (no aparece), <strong>Opcional</strong> u <strong>Obligatorio</strong>. Se guarda al instante y la base de datos valida cada publicación contra esta configuración.</p>
+<figure><img src="jpg/12-admin-rubro-atributos.jpg" style="width:72%"><figcaption>Configuración de atributos para Automotores.</figcaption></figure>
+</section>
+
+<section class="cap">
+<h3>Catálogo de atributos</h3>
+<p>Atributos incluidos: cantidad de personas, admite mascotas, tiene pileta, Wi-Fi, estacionamiento, accesible, horario, modalidad, marca, modelo, año, kilometraje, color, tipo de combustible, puertas, transmisión, condición, cobertura, tipo de cocina, delivery, reservar al teléfono, duración, actores, director, edad mínima, idioma, especie, raza, edad, vacunado, castrado, especialidad, obras sociales, matrícula, ambientes y superficie.</p>
+<p>Para crear uno nuevo: etiqueta, código interno (se genera solo; no se puede cambiar después), tipo (texto, número, Sí/No, lista de opciones, fecha u hora), unidad y ayuda. Después activalo en los rubros que correspondan.</p>
+<figure><img src="jpg/13-admin-atributos.jpg"></figure>
+<h3>Usuarios</h3>
+<p>Lista con email, teléfono, zona, cantidad de publicaciones y fecha de alta. Botones <strong>Hacer admin</strong> / <strong>Quitar admin</strong>.</p>
+<figure><img src="jpg/14-admin-usuarios.jpg"></figure>
+</section>
+
+<section class="cap">
+<h3>Denuncias</h3>
+<p>Cada denuncia muestra la publicación, el motivo y quién denunció. Opciones: <strong>Ocultar publicación</strong> (con motivo visible para quien publicó; no la borra), <strong>Volver a mostrar</strong> o <strong>Descartar</strong> si no requiere acción.</p>
+<figure><img src="jpg/17-admin-denuncias.jpg"></figure>
+<h3>Configuración del sitio</h3>
+<table><tr><th>Campo</th><th>Uso</th></tr>
+<tr><td>Título</td><td>Nombre en el encabezado, pestaña del navegador y vista previa al compartir.</td></tr>
+<tr><td>Descripción</td><td>Texto de portada y meta descripción para buscadores (máx. 200 caracteres).</td></tr>
+<tr><td>Titular</td><td>Persona o empresa responsable. Aparece en el aviso del pie, Términos y Privacidad.</td></tr>
+<tr><td>País</td><td>Textos legales. Si es Argentina se agrega la leyenda de la Ley 25.326.</td></tr>
+<tr><td>Moneda por defecto</td><td>Moneda precargada al publicar.</td></tr>
+<tr><td>Email de contacto</td><td>Consultas y pedidos de baja de cuenta.</td></tr>
+<tr><td>Google Analytics</td><td>ID G-XXXXXXX. Solo se carga si el visitante acepta cookies.</td></tr>
+<tr><td>Logo</td><td>PNG, JPG, WebP o SVG de hasta 1 MB. Sin logo se muestra solo el título.</td></tr></table>
+</section>
+
+<section class="cap">
+<figure><img src="jpg/15-admin-config.jpg" style="width:72%"></figure>
+<h2>10. Cookies, privacidad y términos</h2>
+<p>En la primera visita aparece un aviso de cookies: <strong>Solo necesarias</strong> (sesión) o <strong>Aceptar todas</strong> (incluye analítica). Se puede cambiar en <strong>Preferencias de cookies</strong>, al pie. Los enlaces a <strong>Privacidad</strong> y <strong>Términos y condiciones</strong> también están al pie.</p>
+<figure><img src="jpg/16-cookies.jpg"></figure>
+</section>
+
+<section class="cap">
+<h2>11. Uso desde el celular</h2>
+<p>El sitio se adapta a pantallas chicas. El menú se abre con el botón <strong>Menú</strong>; el botón <strong>Publicar</strong> queda siempre visible.</p>
+<img class="movil" src="jpg/18-movil-tablero.jpg"><img class="movil" src="jpg/19-movil-detalle.jpg">
+<h2 style="margin-top:14pt">12. Preguntas frecuentes</h2>
+<table>
+<tr><td><strong>No me llegó el email de confirmación.</strong></td><td>Revisá spam. Si sigue sin llegar, intentá registrarte de nuevo más tarde o escribí al contacto del sitio.</td></tr>
+<tr><td><strong>¿Por qué no veo el teléfono?</strong></td><td>Tenés que iniciar sesión.</td></tr>
+<tr><td><strong>Mi publicación dice «Vencido».</strong></td><td>La fecha «hasta» ya pasó. Editala y cambiá la fecha.</td></tr>
+<tr><td><strong>No encuentro el rubro que necesito.</strong></td><td>Usá «Otros» y pedí al administrador que cree el rubro.</td></tr>
+<tr><td><strong>Una foto no se subió.</strong></td><td>La publicación se guarda igual; entrá en Editar y volvé a agregarla. Máximo 5.</td></tr>
+<tr><td><strong>¿El sitio garantiza la operación?</strong></td><td>No. El titular no se responsabiliza por transacciones entre las partes.</td></tr>
+</table>
+</section>
+</body></html>

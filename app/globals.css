@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+/* Tokens inspirados en Geist (Vercel). Contraste AA verificado en claro y oscuro. */
+:root {
+  --bg: #ffffff;
+  --bg-subtle: #fafafa;
+  --fg: #0a0a0a;
+  --muted: #5c5c5c;      /* 6.6:1 sobre blanco */
+  --border: #e5e5e5;
+  --border-strong: #c9c9c9;
+  --accent: #0060df;     /* 5.6:1 sobre blanco */
+  --accent-fg: #ffffff;
+  --danger: #c4161c;
+  --success: #107a3a;
+  --warning: #8a5a00;
+  --focus: #0060df;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0a0a0a;
+    --bg-subtle: #111111;
+    --fg: #ededed;
+    --muted: #a1a1a1;
+    --border: #262626;
+    --border-strong: #3d3d3d;
+    --accent: #3b8cff;
+    --accent-fg: #0a0a0a;
+    --danger: #ff6166;
+    --success: #4cc27a;
+    --warning: #f2b544;
+    --focus: #52a8ff;
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --color-bg: var(--bg);
+  --color-subtle: var(--bg-subtle);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+}
+
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+::selection { background: var(--accent); color: var(--accent-fg); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+  .btn {
+    @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-md border px-4 text-sm font-medium
+      transition-colors select-none disabled:cursor-not-allowed disabled:opacity-60;
+    border-color: var(--border-strong);
+    background: var(--bg);
+    color: var(--fg);
+  }
+  .btn:hover:not(:disabled) { background: var(--bg-subtle); }
+  .btn-primary { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+  .btn-primary:hover:not(:disabled) { background: var(--fg); opacity: .88; }
+  .btn-danger { color: var(--danger); }
+  .btn-sm { @apply min-h-8 px-3 text-xs; }
+  .input {
+    @apply block w-full min-h-10 rounded-md border px-3 py-2 text-base sm:text-sm;
+    background: var(--bg);
+    border-color: var(--border-strong);
+    color: var(--fg);
+  }
+  .input:focus-visible { outline: 2px solid var(--focus); outline-offset: 0; border-color: var(--focus); }
+  .input[aria-invalid="true"] { border-color: var(--danger); }
+  .label { @apply mb-1.5 block text-sm font-medium; }
+  .hint { @apply mt-1 text-xs text-muted; }
+  .card { @apply rounded-lg border bg-bg; border-color: var(--border); }
+  .badge { @apply inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-medium; border-color: var(--border); }
+  .link { @apply underline underline-offset-4 decoration-line-strong hover:decoration-fg; }
+  .alert { @apply rounded-md border px-3 py-2 text-sm; }
+  .alert-error { border-color: var(--danger); color: var(--danger); }
+  .alert-ok { border-color: var(--success); color: var(--success); }
+  .prose-legal h2 { @apply mt-8 mb-2 text-lg font-semibold; }
+  .prose-legal p, .prose-legal li { @apply mb-2 text-sm leading-6 text-muted; }
+  .prose-legal ul { @apply list-disc pl-5; }
+}
+
+/* ---------- Identidad: retícula fina + acentos por tipo ---------- */
+:root { --ofrezco: #0b7a5c; --ofrezco-bg: #e8f6f1; --busco: #7a3ddc; --busco-bg: #f2ecfd; }
+@media (prefers-color-scheme: dark) {
+  :root { --ofrezco: #4fd1a5; --ofrezco-bg: #0d2a22; --busco: #b794ff; --busco-bg: #221a36; }
+}
+@layer components {
+  .eyebrow { @apply font-mono text-[11px] uppercase tracking-[0.14em] text-muted; }
+  .chip-ofrezco { color: var(--ofrezco); background: var(--ofrezco-bg); }
+  .chip-busco { color: var(--busco); background: var(--busco-bg); }
+  .chip-tipo { @apply inline-flex items-center gap-1.5 rounded-sm px-1.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-[0.12em]; }
+  .grid-board { @apply grid border-l border-t border-line sm:grid-cols-2 lg:grid-cols-3; }
+  .grid-board > * { @apply border-b border-r border-line; }
+  .hero-grid {
+    background-image:
+      linear-gradient(to right, var(--border) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at 30% 0%, #000 30%, transparent 75%);
+  }
+  .tab { @apply inline-flex min-h-9 items-center rounded-md px-3 text-sm text-muted hover:text-fg; }
+  .tab[aria-current="page"], .tab[aria-pressed="true"] { @apply bg-fg text-bg; }
+}
