@@ -1,10 +1,13 @@
 import { createHash } from "crypto";
 
-/** Requisitos (NIST SP 800-63B): 10–72 caracteres y que no figure en filtraciones conocidas. */
+/** Requisitos: 8–72 caracteres, al menos una mayúscula, una minúscula y un dígito (se permiten caracteres especiales)
+ *  y que no figure en filtraciones conocidas. */
 export async function validarPassword(pw: string, email?: string): Promise<string | null> {
-  if (pw.length < 10) return "La contraseña debe tener al menos 10 caracteres.";
+  if (pw.length < 8) return "La contraseña debe tener al menos 8 caracteres.";
   if (pw.length > 72) return "La contraseña puede tener hasta 72 caracteres.";
-  if (!/[A-Za-zÁÉÍÓÚáéíóúÑñ]/.test(pw) || !/\d/.test(pw)) return "La contraseña debe incluir letras y números.";
+  if (!/[A-ZÁÉÍÓÚÑÜ]/.test(pw)) return "La contraseña debe incluir al menos una letra mayúscula.";
+  if (!/[a-záéíóúñü]/.test(pw)) return "La contraseña debe incluir al menos una letra minúscula.";
+  if (!/\d/.test(pw)) return "La contraseña debe incluir al menos un número.";
   if (email && pw.toLowerCase().includes(email.split("@")[0].toLowerCase()))
     return "La contraseña no puede contener tu email.";
   try {

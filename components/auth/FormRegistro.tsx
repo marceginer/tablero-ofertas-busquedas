@@ -4,6 +4,7 @@ import Link from "next/link";
 import { registrar } from "@/app/acciones/auth";
 import Enviar from "@/components/Enviar";
 import Mensaje from "@/components/Mensaje";
+import { REGLAS_PASSWORD } from "@/lib/reglas-password";
 
 function Requisito({ ok, children }: { ok: boolean; children: React.ReactNode }) {
   return (
@@ -32,12 +33,12 @@ export default function FormRegistro() {
       </div>
       <div>
         <label htmlFor="password" className="label">Contraseña</label>
-        <input id="password" name="password" type="password" required minLength={10} maxLength={72}
+        <input id="password" name="password" type="password" required minLength={8} maxLength={72}
           autoComplete="new-password" className="input" value={pw} onChange={(e) => setPw(e.target.value)}
           aria-describedby="req-pw" />
         <ul id="req-pw" className="mt-2 space-y-0.5 text-xs">
-          <Requisito ok={pw.length >= 10}>Al menos 10 caracteres</Requisito>
-          <Requisito ok={/[A-Za-zÁÉÍÓÚáéíóúÑñ]/.test(pw) && /\d/.test(pw)}>Letras y números</Requisito>
+          {REGLAS_PASSWORD.map((r) => <Requisito key={r.texto} ok={r.ok(pw)}>{r.texto}</Requisito>)}
+          <li className="text-muted">Podés usar caracteres especiales (!, @, #, $…)</li>
           <Requisito ok={pw.length > 0}>No haber aparecido en filtraciones (se verifica al enviar)</Requisito>
         </ul>
       </div>

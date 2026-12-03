@@ -24,8 +24,8 @@ export function FormNuevaClave() {
     <form action={accion} className="flex flex-col gap-4">
       <div>
         <label htmlFor="password" className="label">Contraseña nueva</label>
-        <input id="password" name="password" type="password" required minLength={10} maxLength={72} autoComplete="new-password" className="input" />
-        <p className="hint">Mínimo 10 caracteres, con letras y números. No puede haber aparecido en filtraciones.</p>
+        <input id="password" name="password" type="password" required minLength={8} maxLength={72} autoComplete="new-password" className="input" />
+        <p className="hint">Mínimo 8 caracteres, con al menos una mayúscula, una minúscula y un número. Se permiten caracteres especiales. No puede haber aparecido en filtraciones.</p>
       </div>
       <div>
         <label htmlFor="confirmar" className="label">Repetir contraseña</label>

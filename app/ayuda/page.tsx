@@ -5,7 +5,7 @@ import { getConfig } from "@/lib/config";
 export const metadata: Metadata = { title: "Ayuda", description: "Manual de usuario y preguntas frecuentes.", alternates: { canonical: "/ayuda" } };
 
 const faq = [
-  { p: "¿Cómo me registro?", r: "Entrá a «Crear cuenta», completá tus datos y confirmá el email que te enviamos. La contraseña debe tener al menos 10 caracteres con letras y números, y no puede haber aparecido en filtraciones conocidas." },
+  { p: "¿Cómo me registro?", r: "Entrá a «Crear cuenta», completá tus datos y confirmá el email que te enviamos. La contraseña debe tener al menos 8 caracteres, con una mayúscula, una minúscula y un número (puede incluir caracteres especiales), y no puede haber aparecido en filtraciones conocidas." },
   { p: "¿Por qué no veo el teléfono de quien publicó?", r: "Los datos de contacto solo se muestran a usuarios con sesión iniciada. Así evitamos que los copien robots." },
   { p: "¿Cómo busco algo?", r: "En el tablero, escribí palabras clave (se buscan en el título y la descripción), filtrá por rubro, por ciudad o por «Ofrecen / Buscan»." },
   { p: "¿Cómo publico?", r: "Tocá «Publicar», elegí si ofrecés o buscás, el rubro y completá los campos. Los campos marcados con * son obligatorios para ese rubro. Podés subir hasta 5 fotos." },
