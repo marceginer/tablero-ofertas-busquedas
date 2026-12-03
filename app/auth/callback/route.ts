@@ -22,7 +22,12 @@ export async function GET(request: NextRequest) {
   if (tokenHash && type) ok = !(await supabase.auth.verifyOtp({ type, token_hash: tokenHash })).error;
   else if (code) ok = !(await supabase.auth.exchangeCodeForSession(code)).error;
 
-  if (ok) return NextResponse.redirect(`${origin}${next}`);
+  if (ok) {
+    // La URL destino lleva su propia query: así Netlify no le agrega la original (con el token).
+    const destino = new URL(next, origin);
+    destino.searchParams.set("ok", "1");
+    return NextResponse.redirect(destino);
+  }
   // Sin sesión: el enlace se abrió en otro navegador/dispositivo. Supabase ya confirmó el email
   // antes de redirigir, así que se pide ingresar con la contraseña. Para recuperación hace falta sesión.
   if (esRecuperacion) return NextResponse.redirect(`${origin}/recuperar?error=dispositivo`);
