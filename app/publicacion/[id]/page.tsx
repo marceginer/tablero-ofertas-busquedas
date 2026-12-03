@@ -4,8 +4,11 @@ import { notFound } from "next/navigation";
 import { cache } from "react";
 import { createClient } from "@/lib/supabase/server";
 import { getSesion } from "@/lib/config";
-import { formatoFecha, formatoPrecio, valorAtributo, estadoEfectivo } from "@/lib/formato";
+import { formatoFecha, formatoPrecio, valorAtributo, estadoEfectivo, haceCuanto } from "@/lib/formato";
 import Galeria from "@/components/Galeria";
+import Avatar from "@/components/Avatar";
+import { InsigniaRubro, IconoRubro, estiloRubro } from "@/lib/rubro-visual";
+import { MapPin, Clock, MessageCircle, Phone, Mail, Globe, ChevronRight, ShieldAlert } from "lucide-react";
 import { ChipTipo, BadgeEstado, fotoUrl } from "@/components/TarjetaPublicacion";
 import { AccionesDueno, Denunciar, Moderar } from "@/components/AccionesPublicacion";
 import type { Estado, TipoPublicacion } from "@/lib/types";
@@ -14,7 +17,7 @@ const cargar = cache(async (id: number) => {
   const supabase = await createClient();
   const { data } = await supabase
     .from("publicaciones")
-    .select("*, rubros(id, nombre, rubro_atributos(orden, atributos(codigo, etiqueta, tipo, unidad))), perfiles(id, nombre, nombre_negocio, ciudad, barrio), publicacion_fotos(path, orden)")
+    .select("*, rubros(id, nombre, icono, color, rubro_atributos(orden, atributos(codigo, etiqueta, tipo, unidad))), perfiles(id, nombre, nombre_negocio, ciudad, barrio), publicacion_fotos(path, orden)")
     .eq("id", id)
     .maybeSingle();
   return data as any;
@@ -62,10 +65,12 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
 
   return (
     <div className="container-page py-8">
-      <nav aria-label="Ruta" className="mb-6 text-sm text-muted">
+      <nav aria-label="Ruta" className="mb-6 flex items-center gap-1 text-sm text-muted">
         <Link href="/" className="hover:text-fg">Tablero</Link>
-        <span aria-hidden> / </span>
-        <Link href={`/?rubro=${p.rubros?.id}`} className="hover:text-fg">{p.rubros?.nombre}</Link>
+        <ChevronRight className="h-3.5 w-3.5" aria-hidden />
+        <Link href={`/?rubro=${p.rubros?.id}#tablero`} className="inline-flex items-center gap-1.5 hover:text-fg">
+          <IconoRubro icono={p.rubros?.icono} className="h-3.5 w-3.5" />{p.rubros?.nombre}
+        </Link>
       </nav>
 
       {p.oculta && (
@@ -79,24 +84,35 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
           <header className="flex flex-col gap-3">
             <div className="flex flex-wrap items-center gap-2">
               <ChipTipo tipo={p.tipo as TipoPublicacion} />
-              <span className="eyebrow">{p.rubros?.nombre}</span>
+              <span className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium" style={estiloRubro(p.rubros?.color)}>
+                <IconoRubro icono={p.rubros?.icono} className="h-3.5 w-3.5" />{p.rubros?.nombre}
+              </span>
               <BadgeEstado estado={p.estado} fechaHasta={p.fecha_hasta} />
             </div>
-            <h1 className="text-3xl font-semibold leading-tight tracking-[-0.02em] text-balance sm:text-4xl">{p.titulo}</h1>
-            <p className="font-mono text-2xl font-semibold tabular-nums">{formatoPrecio(p.precio === null ? null : Number(p.precio), p.moneda, p.a_convenir)}</p>
+            <h1 className="text-3xl font-semibold leading-[1.1] tracking-[-0.03em] text-balance sm:text-[2.6rem]">{p.titulo}</h1>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted">
+              <span className="inline-flex items-center gap-1"><MapPin className="h-4 w-4" aria-hidden />{[p.barrio, p.ciudad].filter(Boolean).join(", ")}</span>
+              <span className="inline-flex items-center gap-1"><Clock className="h-4 w-4" aria-hidden />Publicado {haceCuanto(p.created_at)}</span>
+            </div>
+            <p className="text-3xl font-semibold tracking-tight tabular-nums">{formatoPrecio(p.precio === null ? null : Number(p.precio), p.moneda, p.a_convenir)}</p>
           </header>
 
-          <Galeria fotos={fotos} titulo={p.titulo} />
+          {fotos.length > 0 ? <Galeria fotos={fotos} titulo={p.titulo} /> : (
+            <div className="relative flex aspect-[16/7] items-center justify-center overflow-hidden rounded-2xl" style={estiloRubro(p.rubros?.color)}>
+              <IconoRubro icono={p.rubros?.icono} className="h-20 w-20 opacity-80" strokeWidth={1.2} />
+              <span aria-hidden className="absolute -bottom-10 -right-10 h-48 w-48 rounded-full bg-current opacity-[0.07]" />
+            </div>
+          )}
 
-          <section aria-labelledby="h-desc">
+          <section aria-labelledby="h-desc" className="card p-6">
             <h2 id="h-desc" className="eyebrow mb-3">Descripción</h2>
-            <p className="whitespace-pre-line leading-7 text-pretty">{p.descripcion}</p>
+            <p className="whitespace-pre-line text-[15px] leading-7 text-pretty">{p.descripcion}</p>
           </section>
 
           {(detalles.length > 0 || p.fecha_desde || p.fecha_hasta) && (
-            <section aria-labelledby="h-det">
-              <h2 id="h-det" className="eyebrow mb-3">Detalles</h2>
-              <dl className="grid border-l border-t border-line sm:grid-cols-2">
+            <section aria-labelledby="h-det" className="card overflow-hidden">
+              <h2 id="h-det" className="eyebrow px-6 pb-3 pt-6">Detalles</h2>
+              <dl className="grid border-t border-line sm:grid-cols-2">
                 {p.fecha_desde && <Fila t="Desde" v={formatoFecha(p.fecha_desde)} />}
                 {p.fecha_hasta && <Fila t="Hasta" v={formatoFecha(p.fecha_hasta)} />}
                 {detalles.map((d: any) => <Fila key={d.etiqueta} t={d.etiqueta} v={d.valor} />)}
@@ -106,29 +122,34 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
         </div>
 
         <aside className="flex flex-col gap-4 lg:sticky lg:top-24 lg:self-start">
-          <div className="card p-5">
+          <div className="card p-6">
             <p className="eyebrow">Publicado por</p>
-            <p className="mt-2 text-lg font-semibold">{autor}</p>
-            <p className="text-sm text-muted">{[p.barrio, p.ciudad].filter(Boolean).join(", ")}</p>
-            <p className="mt-1 text-xs text-muted">Publicado el {formatoFecha(p.created_at)}</p>
+            <div className="mt-3 flex items-center gap-3">
+              <Avatar nombre={autor ?? ""} size="md" />
+              <div className="min-w-0">
+                <p className="truncate font-semibold">{autor}</p>
+                <p className="text-sm text-muted">{[p.barrio, p.ciudad].filter(Boolean).join(", ")}</p>
+              </div>
+            </div>
+            <p className="mt-3 text-xs text-muted">Publicado el {formatoFecha(p.created_at)}</p>
 
             <div className="mt-5 border-t border-line pt-5">
               {contacto ? (
                 <ul className="flex flex-col gap-2 text-sm">
                   {wa && (
                     <li>
-                      <a className="btn btn-primary w-full" href={`https://wa.me/${wa}?text=${encodeURIComponent(`Hola, vi tu publicación "${p.titulo}"`)}`}
-                        target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a>
+                      <a className="btn btn-accent min-h-11 w-full" href={`https://wa.me/${wa}?text=${encodeURIComponent(`Hola, vi tu publicación "${p.titulo}"`)}`}
+                        target="_blank" rel="noopener noreferrer"><MessageCircle className="h-4 w-4" aria-hidden />Escribir por WhatsApp</a>
                     </li>
                   )}
-                  {contacto.telefono && <li className="flex justify-between gap-2"><span className="text-muted">Teléfono</span><a className="link font-mono" href={`tel:${contacto.telefono.replace(/[^\d+]/g, "")}`}>{contacto.telefono}</a></li>}
-                  <li className="flex justify-between gap-2"><span className="text-muted">Email</span><a className="link truncate" href={`mailto:${contacto.email}`}>{contacto.email}</a></li>
-                  {contacto.sitio_web && <li className="flex justify-between gap-2"><span className="text-muted">Web</span><a className="link truncate" href={contacto.sitio_web} target="_blank" rel="noopener noreferrer nofollow ugc">{contacto.sitio_web.replace(/^https?:\/\//, "")}</a></li>}
+                  {contacto.telefono && <li className="flex items-center justify-between gap-2 pt-2"><span className="inline-flex items-center gap-1.5 text-muted"><Phone className="h-4 w-4" aria-hidden />Teléfono</span><a className="link tabular-nums" href={`tel:${contacto.telefono.replace(/[^\d+]/g, "")}`}>{contacto.telefono}</a></li>}
+                  <li className="flex items-center justify-between gap-2"><span className="inline-flex items-center gap-1.5 text-muted"><Mail className="h-4 w-4" aria-hidden />Email</span><a className="link truncate" href={`mailto:${contacto.email}`}>{contacto.email}</a></li>
+                  {contacto.sitio_web && <li className="flex items-center justify-between gap-2"><span className="inline-flex items-center gap-1.5 text-muted"><Globe className="h-4 w-4" aria-hidden />Web</span><a className="link truncate" href={contacto.sitio_web} target="_blank" rel="noopener noreferrer nofollow ugc">{contacto.sitio_web.replace(/^https?:\/\//, "")}</a></li>}
                 </ul>
               ) : (
                 <div className="flex flex-col gap-3 text-sm">
                   <p className="text-muted">Los datos de contacto solo se muestran a usuarios registrados.</p>
-                  <Link href={`/ingresar?next=/publicacion/${p.id}`} className="btn btn-primary">Ingresar para ver el contacto</Link>
+                  <Link href={`/ingresar?next=/publicacion/${p.id}`} className="btn btn-accent min-h-11">Ingresar para ver el contacto</Link>
                   <Link href="/registro" className="text-center link">Crear una cuenta gratis</Link>
                 </div>
               )}
@@ -141,7 +162,8 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
           {esDueno && <AccionesDueno id={p.id} estado={p.estado} />}
           {perfil?.es_admin && <Moderar id={p.id} oculta={p.oculta} />}
           {user && !esDueno && <Denunciar id={p.id} />}
-          <p className="text-xs leading-5 text-muted">
+          <p className="flex gap-2 text-xs leading-5 text-muted">
+            <ShieldAlert className="h-4 w-4 shrink-0" aria-hidden />
             Nunca pagues por adelantado sin verificar. El sitio no interviene en las operaciones entre usuarios.
           </p>
         </aside>
@@ -152,7 +174,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
 
 function Fila({ t, v }: { t: string; v: string }) {
   return (
-    <div className="flex justify-between gap-4 border-b border-r border-line px-4 py-3 text-sm">
+    <div className="flex justify-between gap-4 border-b border-line px-6 py-3.5 text-sm sm:odd:border-r">
       <dt className="text-muted">{t}</dt>
       <dd className="text-right font-medium">{v}</dd>
     </div>

@@ -35,7 +35,7 @@ export default async function Page() {
           <p className="mt-1 text-sm text-muted">Contá qué ofrecés o qué estás buscando.</p>
         </div>
       ) : (
-        <ul className="mt-8 divide-y divide-line border-y border-line">
+        <ul className="card mt-8 divide-y divide-line px-5">
           {pubs.map((p) => (
             <li key={p.id} className="flex flex-col gap-3 py-5 lg:flex-row lg:items-center lg:justify-between">
               <div className="min-w-0">

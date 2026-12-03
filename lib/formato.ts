@@ -30,7 +30,12 @@ export function valorAtributo(v: unknown, tipo: string, unidad: string | null) {
   if (v === null || v === undefined || v === "") return null;
   if (tipo === "booleano") return v ? "Sí" : "No";
   if (tipo === "fecha") return formatoFecha(String(v));
-  if (tipo === "numero") return `${new Intl.NumberFormat("es-AR").format(Number(v))}${unidad ? " " + unidad : ""}`;
+  if (tipo === "numero") {
+    const n = Number(v);
+    // Sin unidad y < 10.000 (años, puertas, ambientes): sin separador de miles.
+    const txt = !unidad && n < 10000 ? String(n) : new Intl.NumberFormat("es-AR").format(n);
+    return `${txt}${unidad ? " " + unidad : ""}`;
+  }
   return String(v);
 }
 
@@ -40,4 +45,18 @@ export function errorAmigable(msg: string | undefined) {
   if (msg.includes("duplicate key")) return "Ese valor ya existe.";
   if (msg.includes("violates check constraint")) return "Algún dato no cumple el formato requerido.";
   return msg;
+}
+
+export function haceCuanto(iso: string) {
+  const s = Math.max(0, (Date.now() - new Date(iso).getTime()) / 1000);
+  if (s < 60) return "recién";
+  const m = s / 60, h = m / 60, d = h / 24;
+  if (m < 60) return `hace ${Math.floor(m)} min`;
+  if (h < 24) return `hace ${Math.floor(h)} h`;
+  if (d < 30) return `hace ${Math.floor(d)} ${Math.floor(d) === 1 ? "día" : "días"}`;
+  return formatoFecha(iso);
+}
+
+export function iniciales(nombre: string) {
+  return nombre.trim().split(/\s+/).slice(0, 2).map((p) => p[0]?.toUpperCase() ?? "").join("") || "?";
 }

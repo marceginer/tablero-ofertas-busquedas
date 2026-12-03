@@ -7,6 +7,8 @@ import { createClient } from "@/lib/supabase/client";
 import { comprimirImagen } from "@/lib/imagen";
 import { ESTADOS, MONEDAS, type RubroConAtributos } from "@/lib/types";
 import { fotoUrl } from "@/components/TarjetaPublicacion";
+import { IconoRubro, estiloRubro } from "@/lib/rubro-visual";
+import { ImagePlus, X } from "lucide-react";
 
 export interface Inicial {
   id: number;
@@ -104,24 +106,33 @@ export default function FormPublicacion({ rubros, inicial, defectos, userId }: {
     <form onSubmit={enviar} className="flex flex-col gap-8">
       <div aria-hidden className="absolute -left-[9999px]"><input name="web" tabIndex={-1} autoComplete="off" /></div>
 
-      <fieldset className="flex flex-col gap-5">
-        <legend className="eyebrow mb-4">01 · Qué publicás</legend>
+      <fieldset className="card flex flex-col gap-5 p-5 sm:p-6 [&>legend+*]:clear-both">
+        <legend className="float-left mb-1 flex w-full items-center gap-2 text-base font-semibold"><span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-fg text-xs text-bg">1</span>Qué publicás</legend>
         <div role="radiogroup" aria-label="Tipo de publicación" className="grid grid-cols-2 gap-2">
           {(["ofrezco", "busco"] as const).map((t) => (
-            <label key={t} className={`card flex cursor-pointer flex-col gap-1 p-4 transition-colors ${tipo === t ? "border-fg ring-1 ring-fg" : "hover:bg-subtle"}`}>
+            <label key={t} className={`card flex cursor-pointer flex-col gap-2 p-4 transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[var(--accent)] ${tipo === t ? "border-fg ring-1 ring-fg" : "hover:bg-subtle"}`}>
               <input type="radio" name="tipo" value={t} checked={tipo === t} onChange={() => setTipo(t)} className="sr-only" />
               <span className={`chip-tipo w-fit ${t === "ofrezco" ? "chip-ofrezco" : "chip-busco"}`}>{t === "ofrezco" ? "Ofrezco" : "Busco"}</span>
               <span className="text-sm text-muted">{t === "ofrezco" ? "Tengo algo para ofrecer" : "Ando buscando algo"}</span>
             </label>
           ))}
         </div>
-        <div>
-          <label htmlFor="rubro_id" className="label">Rubro</label>
-          <select id="rubro_id" name="rubro_id" required className="input" value={rubroId}
-            onChange={(e) => setRubroId(e.target.value ? Number(e.target.value) : "")}>
-            <option value="">Elegí un rubro…</option>
-            {rubros.map((r) => <option key={r.id} value={r.id}>{r.nombre}</option>)}
-          </select>
+        <div role="radiogroup" aria-labelledby="lbl-rubro">
+          <p id="lbl-rubro" className="label">Rubro</p>
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+            {rubros.map((r) => {
+              const sel = rubroId === r.id;
+              return (
+                <label key={r.id} className={`flex cursor-pointer items-center gap-2.5 rounded-xl border bg-surface p-3 text-sm transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[var(--accent)] ${sel ? "border-fg ring-1 ring-fg" : "border-line hover:bg-subtle"}`}>
+                  <input type="radio" name="rubro_id" value={r.id} required checked={sel} onChange={() => setRubroId(r.id)} className="sr-only" />
+                  <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full" style={estiloRubro(r.color)}>
+                    <IconoRubro icono={r.icono} className="h-4 w-4" />
+                  </span>
+                  <span className="font-medium leading-tight">{r.nombre}</span>
+                </label>
+              );
+            })}
+          </div>
         </div>
         <div>
           <label htmlFor="titulo" className="label">Título</label>
@@ -137,8 +148,8 @@ export default function FormPublicacion({ rubros, inicial, defectos, userId }: {
       </fieldset>
 
       {rubro && rubro.atributos.length > 0 && (
-        <fieldset className="flex flex-col gap-5">
-          <legend className="eyebrow mb-4">02 · Detalles de {rubro.nombre}</legend>
+        <fieldset className="card flex flex-col gap-5 p-5 sm:p-6 [&>legend+*]:clear-both">
+          <legend className="float-left mb-1 flex w-full items-center gap-2 text-base font-semibold"><span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-fg text-xs text-bg">2</span>Detalles de {rubro.nombre}</legend>
           <div className="grid gap-4 sm:grid-cols-2">
             {rubro.atributos.map((a) => {
               const id = `attr_${a.codigo}`;
@@ -176,8 +187,8 @@ export default function FormPublicacion({ rubros, inicial, defectos, userId }: {
         </fieldset>
       )}
 
-      <fieldset className="flex flex-col gap-5">
-        <legend className="eyebrow mb-4">03 · Precio, fechas y zona</legend>
+      <fieldset className="card flex flex-col gap-5 p-5 sm:p-6 [&>legend+*]:clear-both">
+        <legend className="float-left mb-1 flex w-full items-center gap-2 text-base font-semibold"><span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-fg text-xs text-bg">{rubro && rubro.atributos.length ? 3 : 2}</span>Precio, fechas y zona</legend>
         <div className="grid gap-4 sm:grid-cols-[1fr_120px]">
           <div>
             <label htmlFor="precio" className="label">Precio</label>
@@ -227,29 +238,29 @@ export default function FormPublicacion({ rubros, inicial, defectos, userId }: {
         )}
       </fieldset>
 
-      <fieldset className="flex flex-col gap-3">
-        <legend className="eyebrow mb-4">04 · Fotos ({totalFotos}/{MAX_FOTOS})</legend>
+      <fieldset className="card flex flex-col gap-3 p-5 sm:p-6 [&>legend+*]:clear-both">
+        <legend className="float-left mb-1 flex w-full items-center gap-2 text-base font-semibold"><span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-fg text-xs text-bg">{rubro && rubro.atributos.length ? 4 : 3}</span>Fotos <span className="font-normal text-muted">({totalFotos}/{MAX_FOTOS})</span></legend>
         <ul className="grid grid-cols-3 gap-2 sm:grid-cols-5">
           {fotosExistentes.map((f) => (
-            <li key={f.id} className="relative aspect-square overflow-hidden rounded-md border border-line">
+            <li key={f.id} className="relative aspect-square overflow-hidden rounded-xl border border-line">
               <Image src={fotoUrl(f.path)} alt="Foto cargada" fill sizes="160px" className="object-cover" />
               <button type="button" className="btn btn-sm absolute right-1 top-1 min-h-7 px-2"
                 onClick={() => { setFotosExistentes((x) => x.filter((y) => y.id !== f.id)); setABorrar((x) => [...x, f]); }}
-                aria-label="Quitar foto">✕</button>
+                aria-label="Quitar foto"><X className="h-3.5 w-3.5" aria-hidden /></button>
             </li>
           ))}
           {nuevas.map((f, i) => (
-            <li key={f.url} className="relative aspect-square overflow-hidden rounded-md border border-line">
+            <li key={f.url} className="relative aspect-square overflow-hidden rounded-xl border border-line">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={f.url} alt={`Foto nueva ${i + 1}`} className="h-full w-full object-cover" />
               <button type="button" className="btn btn-sm absolute right-1 top-1 min-h-7 px-2"
-                onClick={() => setNuevas((x) => x.filter((y) => y.url !== f.url))} aria-label={`Quitar foto nueva ${i + 1}`}>✕</button>
+                onClick={() => setNuevas((x) => x.filter((y) => y.url !== f.url))} aria-label={`Quitar foto nueva ${i + 1}`}><X className="h-3.5 w-3.5" aria-hidden /></button>
             </li>
           ))}
           {totalFotos < MAX_FOTOS && (
             <li>
-              <label className="flex aspect-square cursor-pointer flex-col items-center justify-center gap-1 rounded-md border border-dashed border-line-strong text-sm text-muted hover:bg-subtle hover:text-fg">
-                <span aria-hidden className="text-2xl leading-none">+</span>
+              <label className="flex aspect-square cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-line-strong text-sm text-muted hover:bg-subtle hover:text-fg">
+                <ImagePlus className="h-6 w-6" aria-hidden />
                 Agregar
                 <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp" multiple className="sr-only"
                   onChange={(e) => agregarFotos(e.target.files)} />
@@ -263,9 +274,9 @@ export default function FormPublicacion({ rubros, inicial, defectos, userId }: {
       <div aria-live="polite" className="empty:hidden">
         {error && <p className="alert alert-error">{error}</p>}
       </div>
-      <div className="sticky bottom-0 -mx-4 flex items-center justify-end gap-3 border-t border-line bg-bg/95 px-4 py-3 backdrop-blur sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:px-0">
+      <div className="sticky bottom-0 z-10 -mx-4 flex items-center justify-end gap-3 border-t border-line bg-bg/95 px-4 py-3 backdrop-blur sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:px-0">
         {paso && <span className="text-sm text-muted" role="status">{paso}</span>}
-        <button type="submit" className="btn btn-primary" disabled={pendiente} aria-busy={pendiente}>
+        <button type="submit" className="btn btn-accent min-h-11 px-6" disabled={pendiente} aria-busy={pendiente}>
           {pendiente && <span aria-hidden className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-current border-t-transparent" />}
           {inicial ? "Guardar cambios" : "Publicar"}
         </button>

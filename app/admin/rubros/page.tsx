@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import FormNuevoRubro from "./FormNuevoRubro";
+import { InsigniaRubro } from "@/lib/rubro-visual";
 
 export default async function Page() {
   const sb = await createClient();
-  const { data } = await sb.from("rubros").select("id, nombre, descripcion, activo, orden, rubro_atributos(count), publicaciones(count)").order("orden").order("nombre");
+  const { data } = await sb.from("rubros").select("id, nombre, descripcion, activo, orden, icono, color, rubro_atributos(count), publicaciones(count)").order("orden").order("nombre");
   return (
     <div>
       <h1 className="text-3xl font-semibold tracking-tight">Rubros</h1>
@@ -18,7 +19,7 @@ export default async function Page() {
           <tbody className="divide-y divide-line">
             {(data ?? []).map((r: any) => (
               <tr key={r.id}>
-                <td className="py-3 pr-4"><p className="font-medium">{r.nombre}</p><p className="text-xs text-muted">{r.descripcion}</p></td>
+                <td className="py-3 pr-4"><div className="flex items-center gap-3"><InsigniaRubro icono={r.icono} color={r.color} size="sm" /><div><p className="font-medium">{r.nombre}</p><p className="text-xs text-muted">{r.descripcion}</p></div></div></td>
                 <td className="py-3 pr-4 font-mono tabular-nums">{r.rubro_atributos?.[0]?.count ?? 0}</td>
                 <td className="py-3 pr-4 font-mono tabular-nums">{r.publicaciones?.[0]?.count ?? 0}</td>
                 <td className="py-3 pr-4">{r.activo ? <span className="badge text-success">Activo</span> : <span className="badge text-muted">Inactivo</span>}</td>

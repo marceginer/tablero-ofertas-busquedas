@@ -21,7 +21,7 @@ th, td { border: 1px solid #ddd; padding: 4pt 6pt; text-align: left; vertical-al
 </style></head><body>
 
 <section class="portada">
-  <div><p class="eyebrow">Manual de usuario · Versión 1.1 · Diciembre 2026</p>
+  <div><p class="eyebrow">Manual de usuario · Versión 1.2 · Diciembre 2026</p>
   <h1>Tablero de Ofertas<br>y Búsquedas</h1>
   <p style="font-size:13pt;color:#555;max-width:120mm">Guía para usuarios y administradores: registro, búsqueda, publicaciones, contacto entre usuarios y gestión de rubros.</p></div>
   <div>
@@ -65,9 +65,10 @@ th, td { border: 1px solid #ddd; padding: 4pt 6pt; text-align: left; vertical-al
 <section class="cap">
 <h2>3. Buscar en el tablero</h2>
 <ul>
+<li><strong>Portada:</strong> muestra la cantidad de publicaciones activas (cuántas ofrecen y cuántas buscan), las últimas publicaciones y los mosaicos «Explorá por rubro» con la cantidad de publicaciones de cada uno.</li>
 <li><strong>Palabras clave:</strong> se buscan en el título y la descripción («cabaña pileta», «Corolla»). Admite comillas para frases exactas y el signo menos para excluir (<em>auto -usado</em>).</li>
 <li><strong>Ciudad:</strong> filtra por coincidencia parcial.</li>
-<li><strong>Rubros:</strong> fila de botones debajo del buscador.</li>
+<li><strong>Rubros:</strong> tocá un mosaico de «Explorá por rubro»; dentro de una búsqueda, usá la fila de rubros con íconos.</li>
 <li><strong>Todo / Ofrecen / Buscan:</strong> filtra por tipo de publicación.</li>
 <li>Por defecto se ocultan las publicaciones vendidas, no disponibles, bloqueadas y vencidas. Tocá <strong>Incluir vendidas y vencidas</strong> para verlas.</li>
 </ul>
@@ -77,7 +78,7 @@ th, td { border: 1px solid #ddd; padding: 4pt 6pt; text-align: left; vertical-al
 
 <section class="cap">
 <h2>4. Ver una publicación y contactar</h2>
-<p>La ficha muestra fotos, precio, descripción, detalles del rubro, fechas y zona aproximada (ciudad y barrio).</p>
+<p>La ficha muestra fotos (o el ícono del rubro si no tiene), precio, descripción, detalles del rubro, fechas, zona aproximada (ciudad y barrio) y hace cuánto se publicó. Cada tarjeta del tablero indica quién publicó y su antigüedad («hace 2 h»).</p>
 <ul><li><strong>Sin sesión:</strong> aparece «Ingresar para ver el contacto».</li>
 <li><strong>Con sesión:</strong> se ven teléfono, email, web y el botón <strong>Escribir por WhatsApp</strong>.</li></ul>
 <figure><img src="jpg/05-detalle-anonimo.jpg"><figcaption>Ficha vista por un visitante sin sesión.</figcaption></figure>
@@ -86,11 +87,11 @@ th, td { border: 1px solid #ddd; padding: 4pt 6pt; text-align: left; vertical-al
 <section class="cap">
 <h2>5. Publicar</h2>
 <ol>
-<li>Tocá <strong>Publicar</strong> (botón negro arriba a la derecha).</li>
-<li><strong>01 · Qué publicás:</strong> elegí Ofrezco o Busco, el rubro, el título y la descripción.</li>
-<li><strong>02 · Detalles:</strong> aparecen los campos que el administrador definió para ese rubro. Los marcados con <strong>*</strong> son obligatorios. Ejemplo en Automotores: marca, modelo, año, kilometraje y combustible son obligatorios; color, puertas, transmisión y condición, opcionales.</li>
-<li><strong>03 · Precio, fechas y zona:</strong> precio y moneda, o marcá «A convenir». Fechas desde/hasta opcionales: pasada la fecha «hasta», la publicación figura como <em>Vencida</em>. Ciudad y barrio se completan con los de tu perfil.</li>
-<li><strong>04 · Fotos:</strong> hasta 5 (JPG, PNG o WebP). Se reducen y comprimen automáticamente antes de subir.</li>
+<li>Tocá <strong>Publicar</strong> (botón naranja arriba a la derecha).</li>
+<li><strong>1 · Qué publicás:</strong> elegí Ofrezco o Busco, tocá el mosaico del rubro y completá título y descripción.</li>
+<li><strong>2 · Detalles:</strong> aparecen los campos que el administrador definió para ese rubro. Los marcados con <strong>*</strong> son obligatorios. Ejemplo en Automotores: marca, modelo, año, kilometraje y combustible son obligatorios; color, puertas, transmisión y condición, opcionales.</li>
+<li><strong>3 · Precio, fechas y zona:</strong> precio y moneda, o marcá «A convenir». Fechas desde/hasta opcionales: pasada la fecha «hasta», la publicación figura como <em>Vencida</em>. Ciudad y barrio se completan con los de tu perfil.</li>
+<li><strong>4 · Fotos:</strong> hasta 5 (JPG, PNG o WebP). Se reducen y comprimen automáticamente antes de subir.</li>
 <li>Tocá <strong>Publicar</strong>.</li>
 </ol>
 <div class="nota">Si falta un dato obligatorio o un valor no es válido, aparece un mensaje en rojo y <strong>lo que escribiste se conserva</strong>. Límite antispam: 20 publicaciones nuevas por día por usuario.</div>
@@ -129,7 +130,7 @@ th, td { border: 1px solid #ddd; padding: 4pt 6pt; text-align: left; vertical-al
 <h3>Resumen</h3><p>Contadores de usuarios, publicaciones, disponibles, denuncias pendientes y rubros activos.</p>
 <figure><img src="jpg/10-admin-resumen.jpg"></figure>
 <h3>Rubros</h3>
-<ul><li>Crear: nombre, descripción y orden (número menor = aparece antes).</li>
+<ul><li>Crear: nombre, descripción, orden (número menor = aparece antes), <strong>ícono y color</strong>. El ícono y el color identifican al rubro en la portada, en las tarjetas y en el formulario de publicación; las publicaciones sin foto muestran el ícono del rubro sobre su color.</li>
 <li><strong>Configurar</strong>: editar datos, activar/desactivar (un rubro inactivo no aparece en el tablero ni al publicar) y definir sus atributos.</li></ul>
 <figure><img src="jpg/11-admin-rubros.jpg"></figure>
 </section>

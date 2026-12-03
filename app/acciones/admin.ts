@@ -17,6 +17,8 @@ const rubroS = z.object({
   nombre: z.string().trim().min(2, "Nombre muy corto.").max(60),
   descripcion: z.string().trim().max(300).default(""),
   orden: z.coerce.number().int().min(0).max(9999).default(0),
+  icono: z.string().regex(/^[a-z_]{2,30}$/).default("paquete"),
+  color: z.enum(["verde", "azul", "violeta", "naranja", "rosa", "ambar", "cian", "rojo", "lima", "gris"]).default("gris"),
 });
 
 export async function crearRubro(_: R, fd: FormData): Promise<R> {

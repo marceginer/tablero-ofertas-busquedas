@@ -8,7 +8,7 @@ export function AccionesDueno({ id, estado, compacto = false }: { id: number; es
   const [pend, start] = useTransition();
   const [msg, setMsg] = useState<{ error?: string; ok?: string }>({});
   return (
-    <div className={`flex flex-wrap items-center gap-2 ${compacto ? "" : "rounded-lg border border-line p-4"}`}>
+    <div className={`flex flex-wrap items-center gap-2 ${compacto ? "" : "card p-5"}`}>
       {!compacto && <p className="eyebrow w-full">Solo vos ves estas opciones</p>}
       <label htmlFor={`estado-${id}`} className="sr-only">Estado</label>
       <select id={`estado-${id}`} className="input w-auto min-w-44" defaultValue={estado} disabled={pend}
@@ -52,7 +52,7 @@ export function Moderar({ id, oculta }: { id: number; oculta: boolean }) {
   const [pend, start] = useTransition();
   const [msg, setMsg] = useState<{ error?: string; ok?: string }>({});
   return (
-    <div className="flex flex-wrap items-center gap-2 rounded-lg border border-dashed border-warning p-4">
+    <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-dashed border-warning bg-surface p-5">
       <p className="eyebrow w-full">Moderación (administrador)</p>
       <button className="btn btn-sm" disabled={pend}
         onClick={() => {

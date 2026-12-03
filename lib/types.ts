@@ -26,6 +26,8 @@ export interface Atributo {
 export interface RubroConAtributos {
   id: number;
   nombre: string;
+  icono: string;
+  color: string;
   activo: boolean;
   atributos: (Atributo & { modo: "obligatorio" | "opcional"; orden: number })[];
 }
