@@ -7,3 +7,6 @@
 
 # Netlify fuerza HTTPS automáticamente con el certificado del dominio.
 # Redirige el subdominio www al dominio principal si se configura uno propio.
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
