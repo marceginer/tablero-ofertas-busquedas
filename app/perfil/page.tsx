@@ -15,7 +15,7 @@ export default async function Page() {
   return (
     <div className="container-page max-w-2xl py-10">
       <p className="eyebrow">Tu cuenta{perfil.es_admin ? " · Administrador" : ""}</p>
-      <h1 className="mt-2 text-3xl font-semibold tracking-tight">Mi perfil</h1>
+      <h1 className="mt-2 text-4xl sm:text-5xl">Mi perfil</h1>
       <p className="mt-2 text-sm text-muted">Nombre, negocio, ciudad y barrio son públicos. Email, teléfono y WhatsApp solo los ven usuarios registrados. No guardamos tu dirección exacta.</p>
       <div className="card mt-8 p-6">
         <FormPerfil d={{ ...perfil, email: c?.email ?? user.email ?? "", telefono: c?.telefono ?? "", whatsapp: c?.whatsapp ?? null, sitio_web: c?.sitio_web ?? null }} />

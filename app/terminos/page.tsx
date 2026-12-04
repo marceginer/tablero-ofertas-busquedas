@@ -8,7 +8,7 @@ export default async function Page() {
   return (
     <article className="container-page max-w-3xl py-12 prose-legal">
       <p className="eyebrow">Legal</p>
-      <h1 className="mt-2 text-3xl font-semibold tracking-tight">Términos y condiciones</h1>
+      <h1 className="mt-2 text-4xl sm:text-5xl">Términos y condiciones</h1>
       <p className="mt-4">Estos términos regulan el uso de «{c.titulo}», cuyo titular es <strong className="text-fg">{c.titular}</strong> ({c.pais}). Al registrarte los aceptás.</p>
 
       <h2>1. Qué es el sitio</h2>

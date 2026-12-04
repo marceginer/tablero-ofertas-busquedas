@@ -15,7 +15,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ q
   const { data } = await consulta;
   return (
     <div>
-      <h1 className="text-3xl font-semibold tracking-tight">Usuarios</h1>
+      <h1 className="text-4xl sm:text-5xl">Usuarios</h1>
       <form className="mt-6 flex gap-2" role="search">
         <label htmlFor="q" className="sr-only">Buscar usuario</label>
         <input id="q" name="q" type="search" defaultValue={q} placeholder="Nombre, negocio o ciudad" className="input max-w-sm" />

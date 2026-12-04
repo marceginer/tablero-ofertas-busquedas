@@ -21,7 +21,7 @@ export default async function Page() {
   ];
   return (
     <div>
-      <h1 className="text-3xl font-semibold tracking-tight">Resumen</h1>
+      <h1 className="text-4xl sm:text-5xl">Resumen</h1>
       <dl className="mt-8 grid border-l border-t border-line sm:grid-cols-2 xl:grid-cols-3">
         {tarjetas.map((t) => (
           <Link key={t.l} href={t.h} className="border-b border-r border-line p-5 hover:bg-subtle">

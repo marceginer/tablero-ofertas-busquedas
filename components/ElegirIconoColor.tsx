@@ -21,7 +21,7 @@ export default function ElegirIconoColor({ icono = "paquete", color = "gris" }: 
             {Object.entries(ICONOS).map(([k, v]) => (
               <button key={k} type="button" role="radio" aria-checked={ic === k} title={v.etiqueta} aria-label={v.etiqueta}
                 onClick={() => setIc(k)}
-                className={`inline-flex h-9 w-9 items-center justify-center rounded-lg border transition-colors ${ic === k ? "border-fg bg-fg text-bg" : "border-line bg-surface hover:bg-subtle"}`}>
+                className={`inline-flex h-9 w-9 items-center justify-center rounded-[3px] border transition-colors ${ic === k ? "border-fg bg-fg text-bg" : "border-line bg-surface hover:bg-subtle"}`}>
                 <IconoRubro icono={k} className="h-4 w-4" />
               </button>
             ))}

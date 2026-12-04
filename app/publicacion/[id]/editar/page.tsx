@@ -26,7 +26,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   return (
     <div className="container-page max-w-3xl py-10">
       <p className="eyebrow">Editar publicación #{p.id}</p>
-      <h1 className="mt-2 text-3xl font-semibold tracking-tight text-balance">{p.titulo}</h1>
+      <h1 className="mt-2 text-4xl sm:text-5xl text-balance">{p.titulo}</h1>
       <div className="mt-8">
         <FormPublicacion rubros={visibles} userId={user.id}
           inicial={{ ...p, precio: p.precio === null ? null : Number(p.precio), fotos } as any}

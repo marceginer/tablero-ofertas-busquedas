@@ -9,6 +9,11 @@ import { ESTADOS, MONEDAS, type RubroConAtributos } from "@/lib/types";
 import { fotoUrl } from "@/components/TarjetaPublicacion";
 import { IconoRubro, estiloRubro } from "@/lib/rubro-visual";
 import { ImagePlus, X } from "lucide-react";
+import { modoCampo, type CampoGeneral, type ModoCampo } from "@/lib/campos";
+
+function Marca({ m }: { m: ModoCampo }) {
+  return m === "obligatorio" ? <span className="text-danger" aria-hidden>*</span> : <span className="font-normal text-muted">(opcional)</span>;
+}
 
 export interface Inicial {
   id: number;
@@ -49,6 +54,8 @@ export default function FormPublicacion({ rubros, inicial, defectos, userId }: {
   const fileRef = useRef<HTMLInputElement>(null);
   const esBusco = tipo === "busco";
   const rubro = useMemo(() => rubros.find((r) => r.id === rubroId), [rubros, rubroId]);
+  const modo = (c: CampoGeneral) => (rubro ? modoCampo(rubro.campos, c, tipo) : modoCampo(null, c, tipo));
+  const [mPrecio, mDesde, mHasta, mCiudad, mBarrio, mFotos] = (["precio", "fecha_desde", "fecha_hasta", "ciudad", "barrio", "fotos"] as const).map(modo);
   const totalFotos = fotosExistentes.length + nuevas.length;
   const attr = (c: string) => inicial?.atributos?.[c];
 
@@ -65,6 +72,10 @@ export default function FormPublicacion({ rubros, inicial, defectos, userId }: {
     ev.preventDefault();
     const fd = new FormData(ev.currentTarget);
     setError(null);
+    if (mFotos === "obligatorio" && totalFotos === 0) {
+      setError("Este rubro requiere al menos una foto.");
+      return;
+    }
     startTransition(async () => {
       setPaso("Guardando publicación…");
       const r = await guardarPublicacion(inicial?.id ?? null, fd);
@@ -124,7 +135,7 @@ export default function FormPublicacion({ rubros, inicial, defectos, userId }: {
             {rubros.map((r) => {
               const sel = rubroId === r.id;
               return (
-                <label key={r.id} className={`flex cursor-pointer items-center gap-2.5 rounded-xl border bg-surface p-3 text-sm transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[var(--accent)] ${sel ? "border-fg ring-1 ring-fg" : "border-line hover:bg-subtle"}`}>
+                <label key={r.id} className={`flex cursor-pointer items-center gap-2.5 rounded-[3px] border bg-surface p-3 text-sm transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[var(--accent)] ${sel ? "border-fg ring-1 ring-fg" : "border-line hover:bg-subtle"}`}>
                   <input type="radio" name="rubro_id" value={r.id} required checked={sel} onChange={() => setRubroId(r.id)} className="sr-only" />
                   <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full" style={estiloRubro(r.color)}>
                     <IconoRubro icono={r.icono} className="h-4 w-4" />
@@ -190,45 +201,66 @@ export default function FormPublicacion({ rubros, inicial, defectos, userId }: {
 
       <fieldset className="card flex flex-col gap-5 p-5 sm:p-6 [&>legend+*]:clear-both">
         <legend className="float-left mb-1 flex w-full items-center gap-2 text-base font-semibold"><span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-fg text-xs text-bg">{rubro && rubro.atributos.length ? 3 : 2}</span>Precio, fechas y zona</legend>
-        <div className="grid gap-4 sm:grid-cols-[1fr_120px]">
-          <div>
-            <label htmlFor="precio" className="label">{esBusco ? "Presupuesto" : "Precio"} {esBusco && <span className="font-normal text-muted">(opcional)</span>}</label>
-            <input id="precio" name="precio" inputMode="decimal" disabled={aConvenir} required={!aConvenir && !esBusco}
-              defaultValue={inicial?.precio ?? ""} className="input font-mono tabular-nums" placeholder="0" />
+        {mPrecio !== "no" && (
+          <>
+            <div className="grid gap-4 sm:grid-cols-[1fr_120px]">
+              <div>
+                <label htmlFor="precio" className="label">{esBusco ? "Presupuesto" : "Precio"} <Marca m={mPrecio} /></label>
+                <input id="precio" name="precio" inputMode="decimal" disabled={aConvenir} required={!aConvenir && mPrecio === "obligatorio"}
+                  defaultValue={inicial?.precio ?? ""} className="input font-mono tabular-nums" placeholder="0" />
+              </div>
+              <div>
+                <label htmlFor="moneda" className="label">Moneda</label>
+                <select id="moneda" name="moneda" className="input" defaultValue={inicial?.moneda ?? defectos.moneda}>
+                  {MONEDAS.map((m) => <option key={m}>{m}</option>)}
+                </select>
+              </div>
+            </div>
+            <label className="-mt-2 flex items-center gap-2 text-sm">
+              <input type="checkbox" name="a_convenir" checked={aConvenir} onChange={(e) => setAConvenir(e.target.checked)} className="h-4 w-4" />
+              Precio a convenir
+            </label>
+          </>
+        )}
+        {mPrecio === "no" && <input type="hidden" name="moneda" value={inicial?.moneda ?? defectos.moneda} />}
+        {(mDesde !== "no" || mHasta !== "no") && (
+          <div className="grid gap-4 sm:grid-cols-2">
+            {mDesde !== "no" && (
+              <div>
+                <label htmlFor="fecha_desde" className="label">Disponible desde <Marca m={mDesde} /></label>
+                <input id="fecha_desde" name="fecha_desde" type="date" required={mDesde === "obligatorio"} defaultValue={inicial?.fecha_desde ?? ""} className="input" />
+              </div>
+            )}
+            {mHasta !== "no" && (
+              <div>
+                <label htmlFor="fecha_hasta" className="label">Hasta <Marca m={mHasta} /></label>
+                <input id="fecha_hasta" name="fecha_hasta" type="date" required={mHasta === "obligatorio"} defaultValue={inicial?.fecha_hasta ?? ""} className="input" />
+                <p className="hint">Pasada esta fecha la publicación figura como «Vencida».</p>
+              </div>
+            )}
           </div>
-          <div>
-            <label htmlFor="moneda" className="label">Moneda</label>
-            <select id="moneda" name="moneda" className="input" defaultValue={inicial?.moneda ?? defectos.moneda}>
-              {MONEDAS.map((m) => <option key={m}>{m}</option>)}
-            </select>
-          </div>
-        </div>
-        <label className="-mt-2 flex items-center gap-2 text-sm">
-          <input type="checkbox" name="a_convenir" checked={aConvenir} onChange={(e) => setAConvenir(e.target.checked)} className="h-4 w-4" />
-          Precio a convenir
-        </label>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div>
-            <label htmlFor="fecha_desde" className="label">Disponible desde <span className="font-normal text-muted">(opcional)</span></label>
-            <input id="fecha_desde" name="fecha_desde" type="date" defaultValue={inicial?.fecha_desde ?? ""} className="input" />
-          </div>
-          <div>
-            <label htmlFor="fecha_hasta" className="label">Hasta <span className="font-normal text-muted">(opcional)</span></label>
-            <input id="fecha_hasta" name="fecha_hasta" type="date" defaultValue={inicial?.fecha_hasta ?? ""} className="input" />
-            <p className="hint">Pasada esta fecha la publicación figura como «Vencida».</p>
-          </div>
-        </div>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div>
-            <label htmlFor="ciudad" className="label">Ciudad {esBusco && <span className="font-normal text-muted">(opcional)</span>}</label>
-            <input id="ciudad" name="ciudad" required={!esBusco} minLength={esBusco ? undefined : 2} maxLength={80} defaultValue={inicial?.ciudad ?? defectos.ciudad} className="input" />
-          </div>
-          <div>
-            <label htmlFor="barrio" className="label">Barrio <span className="font-normal text-muted">(opcional)</span></label>
-            <input id="barrio" name="barrio" maxLength={80} defaultValue={inicial?.barrio ?? defectos.barrio} className="input" />
-          </div>
-        </div>
-        <p className="hint -mt-2">{esBusco ? "Si no importa la zona, dejá ciudad y barrio vacíos: se mostrará «Cualquier zona». " : ""}No publiques tu dirección exacta. Acordala por privado con quien te contacte.</p>
+        )}
+        {(mCiudad !== "no" || mBarrio !== "no") && (
+          <>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {mCiudad !== "no" && (
+                <div>
+                  <label htmlFor="ciudad" className="label">Ciudad <Marca m={mCiudad} /></label>
+                  <input id="ciudad" name="ciudad" required={mCiudad === "obligatorio"} minLength={mCiudad === "obligatorio" ? 2 : undefined} maxLength={80}
+                    defaultValue={inicial?.ciudad ?? defectos.ciudad} className="input" />
+                </div>
+              )}
+              {mBarrio !== "no" && (
+                <div>
+                  <label htmlFor="barrio" className="label">Barrio <Marca m={mBarrio} /></label>
+                  <input id="barrio" name="barrio" required={mBarrio === "obligatorio"} minLength={mBarrio === "obligatorio" ? 2 : undefined} maxLength={80}
+                    defaultValue={inicial?.barrio ?? defectos.barrio} className="input" />
+                </div>
+              )}
+            </div>
+            <p className="hint -mt-2">{mCiudad !== "obligatorio" && mBarrio !== "obligatorio" ? "Si no importa la zona, dejá los campos vacíos: se mostrará «Cualquier zona». " : ""}No publiques tu dirección exacta. Acordala por privado con quien te contacte.</p>
+          </>
+        )}
         {inicial && (
           <div>
             <label htmlFor="estado" className="label">Estado</label>
@@ -239,11 +271,12 @@ export default function FormPublicacion({ rubros, inicial, defectos, userId }: {
         )}
       </fieldset>
 
+      {mFotos !== "no" && (
       <fieldset className="card flex flex-col gap-3 p-5 sm:p-6 [&>legend+*]:clear-both">
-        <legend className="float-left mb-1 flex w-full items-center gap-2 text-base font-semibold"><span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-fg text-xs text-bg">{rubro && rubro.atributos.length ? 4 : 3}</span>Fotos <span className="font-normal text-muted">({totalFotos}/{MAX_FOTOS})</span></legend>
+        <legend className="float-left mb-1 flex w-full items-center gap-2 text-base font-semibold"><span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-fg text-xs text-bg">{rubro && rubro.atributos.length ? 4 : 3}</span>Fotos <span className="font-normal text-muted">({totalFotos}/{MAX_FOTOS}){mFotos === "obligatorio" ? " · al menos 1" : ""}</span>{mFotos === "obligatorio" && <span className="text-danger" aria-hidden>*</span>}</legend>
         <ul className="grid grid-cols-3 gap-2 sm:grid-cols-5">
           {fotosExistentes.map((f) => (
-            <li key={f.id} className="relative aspect-square overflow-hidden rounded-xl border border-line">
+            <li key={f.id} className="relative aspect-square overflow-hidden rounded-[3px] border border-line">
               <Image src={fotoUrl(f.path)} alt="Foto cargada" fill sizes="160px" className="object-cover" />
               <button type="button" className="btn btn-sm absolute right-1 top-1 min-h-7 px-2"
                 onClick={() => { setFotosExistentes((x) => x.filter((y) => y.id !== f.id)); setABorrar((x) => [...x, f]); }}
@@ -251,7 +284,7 @@ export default function FormPublicacion({ rubros, inicial, defectos, userId }: {
             </li>
           ))}
           {nuevas.map((f, i) => (
-            <li key={f.url} className="relative aspect-square overflow-hidden rounded-xl border border-line">
+            <li key={f.url} className="relative aspect-square overflow-hidden rounded-[3px] border border-line">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={f.url} alt={`Foto nueva ${i + 1}`} className="h-full w-full object-cover" />
               <button type="button" className="btn btn-sm absolute right-1 top-1 min-h-7 px-2"
@@ -260,7 +293,7 @@ export default function FormPublicacion({ rubros, inicial, defectos, userId }: {
           ))}
           {totalFotos < MAX_FOTOS && (
             <li>
-              <label className="flex aspect-square cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-line-strong text-sm text-muted hover:bg-subtle hover:text-fg">
+              <label className="flex aspect-square cursor-pointer flex-col items-center justify-center gap-1 rounded-[3px] border-2 border-dashed border-line-strong text-sm text-muted hover:bg-subtle hover:text-fg">
                 <ImagePlus className="h-6 w-6" aria-hidden />
                 Agregar
                 <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp" multiple className="sr-only"
@@ -271,6 +304,7 @@ export default function FormPublicacion({ rubros, inicial, defectos, userId }: {
         </ul>
         <p className="hint">JPG, PNG o WebP. Se optimizan automáticamente antes de subir.</p>
       </fieldset>
+      )}
 
       <div aria-live="polite" className="empty:hidden">
         {error && <p className="alert alert-error">{error}</p>}

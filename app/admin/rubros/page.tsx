@@ -8,7 +8,7 @@ export default async function Page() {
   const { data } = await sb.from("rubros").select("id, nombre, descripcion, activo, orden, icono, color, rubro_atributos(count), publicaciones(count)").order("orden").order("nombre");
   return (
     <div>
-      <h1 className="text-3xl font-semibold tracking-tight">Rubros</h1>
+      <h1 className="text-4xl sm:text-5xl">Rubros</h1>
       <p className="mt-2 text-sm text-muted">Entrá a un rubro para definir qué atributos son obligatorios, opcionales o no corresponden.</p>
       <div className="card mt-6 p-5"><FormNuevoRubro /></div>
       <div className="mt-6 overflow-x-auto">

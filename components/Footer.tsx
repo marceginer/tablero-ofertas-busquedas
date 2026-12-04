@@ -8,8 +8,8 @@ export default function Footer({ config }: { config: SiteConfig }) {
   return (
     <footer className="mt-20 bg-ink text-ink-fg">
       <div className="container-page py-12">
-        <div role="note" className="flex gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-5 text-sm leading-6">
-          <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-[var(--accent)]" aria-hidden />
+        <div role="note" className="flex gap-3 border-y border-white/25 py-5 text-sm leading-6">
+          <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-[var(--mark)]" aria-hidden />
           <p>
             <strong className="font-semibold">Aviso:</strong> {config.titular} no se responsabiliza por ninguna transacción, acuerdo, pago,
             entrega ni prestación entre las partes. El sitio solo publica los anuncios que cargan los usuarios; cada usuario es
@@ -20,7 +20,7 @@ export default function Footer({ config }: { config: SiteConfig }) {
           <div className="flex items-center gap-3">
             <Marca className="h-9 w-9" invertida />
             <div>
-              <p className="font-semibold">{config.titulo}</p>
+              <p className="titulo text-xl">{config.titulo}</p>
               <p className="text-sm text-ink-fg/60">© {new Date().getFullYear()} {config.titular} · {config.pais}</p>
             </div>
           </div>

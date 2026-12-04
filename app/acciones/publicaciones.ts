@@ -5,6 +5,7 @@ import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { errorAmigable } from "@/lib/formato";
 import { ESTADOS, MONEDAS } from "@/lib/types";
+import { modoCampo, type CampoGeneral } from "@/lib/campos";
 
 export type Resultado = { error?: string; ok?: string; id?: number };
 
@@ -32,21 +33,25 @@ async function leer(fd: FormData) {
   const d = p.data;
   const aConvenir = d.a_convenir === "on";
   let precio: number | null = null;
-  const esBusco = d.tipo === "busco";
-  // En "busco" precio, ciudad y barrio son opcionales.
-  if (!esBusco && d.ciudad.length < 2) return { error: "Ingresá la ciudad." } as const;
-  if (!aConvenir && d.precio) {
+  // Campos generales según la configuración del rubro (la base vuelve a validarlo).
+  const supabase = await createClient();
+  const { data: rub } = await supabase.from("rubros").select("campos").eq("id", d.rubro_id).single();
+  const modo = (c: CampoGeneral) => modoCampo(rub?.campos, c, d.tipo);
+  if (modo("precio") !== "no" && !aConvenir && d.precio) {
     const n = Number(d.precio.replace(/\./g, "").replace(",", "."));
     if (!Number.isFinite(n) || n < 0) return { error: "El precio debe ser un número válido." } as const;
     precio = n;
-  } else if (!aConvenir && !esBusco) {
+  } else if (modo("precio") === "obligatorio" && !aConvenir) {
     return { error: "Ingresá un precio o marcá «A convenir»." } as const;
   }
+  if (modo("fecha_desde") === "obligatorio" && !d.fecha_desde) return { error: "La fecha «Desde» es obligatoria para este rubro." } as const;
+  if (modo("fecha_hasta") === "obligatorio" && !d.fecha_hasta) return { error: "La fecha «Hasta» es obligatoria para este rubro." } as const;
+  if (modo("ciudad") === "obligatorio" && d.ciudad.length < 2) return { error: "Ingresá la ciudad." } as const;
+  if (modo("barrio") === "obligatorio" && d.barrio.length < 2) return { error: "Ingresá el barrio." } as const;
   if (d.fecha_desde && d.fecha_hasta && d.fecha_hasta < d.fecha_desde)
     return { error: "La fecha «hasta» no puede ser anterior a «desde»." } as const;
 
   // Atributos dinámicos: se convierten según su tipo; la base valida obligatorios y valores.
-  const supabase = await createClient();
   const { data: defs } = await supabase
     .from("rubro_atributos")
     .select("atributos(codigo, tipo)")

@@ -62,86 +62,88 @@ export default async function Tablero({ searchParams }: { searchParams: Promise<
   const hayFiltros = !!(q || sp.rubro || sp.tipo || sp.ciudad || sp.todas);
   const rubroActual = (rubros ?? []).find((r) => String(r.id) === sp.rubro);
   const destacadas = !hayFiltros && pagina === 1 ? pubs.slice(0, 3) : [];
+  const fechaLarga = new Intl.DateTimeFormat("es-AR", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "America/Argentina/Buenos_Aires" }).format(new Date());
 
   return (
     <>
-      {/* ---------- Portada ---------- */}
-      <section className="relative overflow-hidden border-b border-line">
-        <div aria-hidden className="bg-puntos pointer-events-none absolute inset-0" />
-        <div aria-hidden className="pointer-events-none absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full opacity-40 blur-3xl"
-          style={{ background: "radial-gradient(circle, var(--accent-soft), transparent 65%)" }} />
-        <div className="container-page relative grid items-center gap-12 py-12 sm:py-16 lg:grid-cols-[1.15fr_1fr] lg:py-20">
-          <div>
-            <p className="eyebrow inline-flex items-center gap-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden />Tablero comunitario · {config.pais}
-            </p>
-            <h1 className="mt-4 text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.035em] text-balance sm:text-6xl">
-              Lo que alguien <span className="texto-resaltado">busca</span>, otro lo <span className="texto-resaltado">tiene</span>.
-            </h1>
-            <p className="mt-5 max-w-lg text-base leading-7 text-muted text-pretty sm:text-lg">{config.descripcion}</p>
-
-            <form role="search" action="/" className="mt-8 flex max-w-xl flex-col gap-2 rounded-2xl border border-line-strong bg-surface p-2 shadow-[var(--shadow-md)] sm:flex-row sm:items-center sm:rounded-full sm:pl-5">
-              <label className="flex flex-1 items-center gap-2.5">
-                <Search className="h-5 w-5 shrink-0 text-muted" aria-hidden />
-                <span className="sr-only">Palabras clave</span>
-                <input name="q" type="search" defaultValue={q} placeholder="Cabaña con pileta, Corolla, plomero…"
-                  className="min-h-11 w-full bg-transparent text-base outline-none placeholder:text-muted/80" enterKeyHint="search" autoComplete="off" />
-              </label>
-              <span aria-hidden className="hidden h-6 w-px bg-line-strong sm:block" />
-              <label className="flex items-center gap-2 border-t border-line pt-2 sm:w-40 sm:border-0 sm:pt-0">
-                <MapPin className="h-4 w-4 shrink-0 text-muted" aria-hidden />
-                <span className="sr-only">Ciudad</span>
-                <input name="ciudad" defaultValue={sp.ciudad} placeholder="Ciudad" autoComplete="address-level2"
-                  className="min-h-11 w-full bg-transparent text-base outline-none placeholder:text-muted/80 sm:text-sm" />
-              </label>
-              <button className="btn btn-accent min-h-11 px-6">Buscar</button>
-            </form>
-
-            <dl className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
-              {[
-                { n: totales.count ?? 0, l: "publicaciones activas" },
-                { n: ofrecen.count ?? 0, l: "ofrecen", c: "var(--ofrezco)" },
-                { n: buscan.count ?? 0, l: "buscan", c: "var(--busco)" },
-              ].map((s) => (
-                <div key={s.l} className="flex items-baseline gap-2">
-                  <dt className="sr-only">{s.l}</dt>
-                  <dd className="text-2xl font-semibold tabular-nums tracking-tight" style={s.c ? { color: s.c } : undefined}>{s.n}</dd>
-                  <span className="text-sm text-muted" aria-hidden>{s.l}</span>
-                </div>
-              ))}
-            </dl>
+      {/* ---------- Portada (cabecera de la sección de clasificados) ---------- */}
+      <section className="border-b border-line">
+        <div className="container-page">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-fg py-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+            <span>{fechaLarga}</span>
+            <span>Avisos clasificados · {config.pais}</span>
+            <span className="hidden sm:inline">Publicar es gratis</span>
           </div>
+          <div className="grid gap-10 py-10 sm:py-14 lg:grid-cols-[1.25fr_1fr] lg:gap-14 lg:py-16">
+            <div>
+              <h1 className="text-[3.1rem] leading-[1.04] text-balance sm:text-7xl">
+                Lo que alguien <span className="texto-resaltado">busca</span>, otro lo tiene.
+              </h1>
+              <p className="mt-5 max-w-lg text-base leading-7 text-muted text-pretty sm:text-lg">{config.descripcion}</p>
 
-          {/* Últimas publicaciones como notas del tablero */}
-          <div aria-hidden className="relative hidden h-[410px] lg:block">
-            {destacadas.length === 0 ? (
-              <div className="flotar card absolute left-10 top-16 w-72 p-6 [--r:-3deg]">
-                <span className="absolute -top-2 left-1/2 h-4 w-4 -translate-x-1/2 rounded-full bg-[var(--accent)] shadow" />
-                <p className="text-lg font-semibold">Todavía no hay publicaciones.</p>
-                <p className="mt-2 text-sm text-muted">Sé el primero en contar qué ofrecés o qué estás buscando.</p>
-              </div>
-            ) : (
-              destacadas.map((p, i) => {
-                const pos = ["left-0 top-0 [--r:-4deg]", "right-0 top-24 [--r:3deg]", "left-10 top-[16rem] [--r:-1.5deg]"][i];
-                const e = estiloRubro(p.rubros?.color);
-                return (
-                  <div key={p.id} className={`flotar card absolute w-72 p-4 ${pos}`} style={{ animationDelay: `${i * 1.2}s` }}>
-                    <span className="absolute -top-2 left-1/2 h-4 w-4 -translate-x-1/2 rounded-full shadow" style={{ background: e.color as string }} />
-                    <div className="flex items-center justify-between gap-2">
-                      <ChipTipo tipo={p.tipo} />
-                      <span className="flex items-center gap-1 text-[11px] font-medium" style={{ color: e.color as string }}>
-                        <IconoRubro icono={p.rubros?.icono} className="h-3.5 w-3.5" />{p.rubros?.nombre}
-                      </span>
-                    </div>
-                    <p className="mt-3 line-clamp-2 font-semibold leading-snug">{p.titulo}</p>
-                    <div className="mt-3 flex items-center justify-between text-xs text-muted">
-                      <span className="truncate">{zona(null, p.ciudad)}</span>
-                      <span className="text-sm font-semibold text-fg tabular-nums">{formatoPrecio(p.precio, p.moneda, p.a_convenir)}</span>
-                    </div>
+              <form role="search" action="/" className="mt-8 flex max-w-xl flex-col gap-2 rounded-[3px] border-[1.5px] border-fg bg-surface p-1.5 sm:flex-row sm:items-center sm:pl-4">
+                <label className="flex flex-1 items-center gap-2.5 px-2 sm:px-0">
+                  <Search className="h-5 w-5 shrink-0 text-muted" aria-hidden />
+                  <span className="sr-only">Palabras clave</span>
+                  <input name="q" type="search" defaultValue={q} placeholder="Cabaña con pileta, Corolla, plomero…"
+                    className="min-h-11 w-full bg-transparent text-base outline-none placeholder:text-muted/80" enterKeyHint="search" autoComplete="off" />
+                </label>
+                <span aria-hidden className="hidden h-6 w-px bg-line-strong sm:block" />
+                <label className="flex items-center gap-2 border-t border-line px-2 pt-2 sm:w-40 sm:border-0 sm:px-0 sm:pt-0">
+                  <MapPin className="h-4 w-4 shrink-0 text-muted" aria-hidden />
+                  <span className="sr-only">Ciudad</span>
+                  <input name="ciudad" defaultValue={sp.ciudad} placeholder="Ciudad" autoComplete="address-level2"
+                    className="min-h-11 w-full bg-transparent text-base outline-none placeholder:text-muted/80 sm:text-sm" />
+                </label>
+                <button className="btn btn-accent min-h-11 px-6">Buscar</button>
+              </form>
+
+              <dl className="mt-8 grid max-w-xl grid-cols-3 border-y border-fg">
+                {[
+                  { n: totales.count ?? 0, l: "Avisos activos" },
+                  { n: ofrecen.count ?? 0, l: "Ofrecen", c: "var(--ofrezco)" },
+                  { n: buscan.count ?? 0, l: "Buscan" },
+                ].map((s, k) => (
+                  <div key={s.l} className={`py-3 ${k ? "border-l border-line pl-4" : ""}`}>
+                    <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">{s.l}</dt>
+                    <dd className="titulo text-4xl tabular-nums" style={s.c ? { color: s.c } : undefined}>{s.n}</dd>
                   </div>
-                );
-              })
-            )}
+                ))}
+              </dl>
+            </div>
+
+            {/* Columna de últimos avisos */}
+            <aside aria-labelledby="h-ultimos" className="hidden lg:block">
+              <div className="filete-doble pt-3">
+                <h2 id="h-ultimos" className="font-mono text-[11px] uppercase tracking-[0.14em]">Últimos avisos</h2>
+              </div>
+              {destacadas.length === 0 ? (
+                <p className="mt-4 border-t border-line pt-4 text-sm text-muted">Todavía no hay avisos. Sé el primero en publicar.</p>
+              ) : (
+                <ol className="mt-3">
+                  {destacadas.map((p) => {
+                    const e = estiloRubro(p.rubros?.color);
+                    return (
+                      <li key={p.id} className="border-t border-line py-4 first:border-fg">
+                        <Link href={`/publicacion/${p.id}`} className="group block">
+                          <div className="flex items-center justify-between gap-2">
+                            <ChipTipo tipo={p.tipo} />
+                            <span className="flex items-center gap-1 font-mono text-[11px] uppercase tracking-wide" style={{ color: e.color as string }}>
+                              <IconoRubro icono={p.rubros?.icono} className="h-3.5 w-3.5" />{p.rubros?.nombre}
+                            </span>
+                          </div>
+                          <p className="titulo mt-2 text-2xl leading-tight group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">{p.titulo}</p>
+                          <div className="mt-1.5 flex items-center justify-between font-mono text-[11px] uppercase tracking-wide text-muted">
+                            <span className="truncate">{zona(null, p.ciudad)}</span>
+                            <span className="text-sm font-semibold normal-case tracking-normal text-fg">{formatoPrecio(p.precio, p.moneda, p.a_convenir)}</span>
+                          </div>
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ol>
+              )}
+            </aside>
           </div>
         </div>
       </section>
@@ -149,8 +151,8 @@ export default async function Tablero({ searchParams }: { searchParams: Promise<
       {/* ---------- Rubros ---------- */}
       {!hayFiltros && (rubros ?? []).length > 0 && (
         <section aria-labelledby="h-rubros" className="container-page pt-12">
-          <div className="flex items-end justify-between gap-4">
-            <h2 id="h-rubros" className="text-xl font-semibold tracking-tight sm:text-2xl">Explorá por rubro</h2>
+          <div className="flex items-end justify-between gap-4 border-b border-fg pb-3">
+            <h2 id="h-rubros" className="titulo text-3xl sm:text-4xl">Explorá por rubro</h2>
           </div>
           <ul className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {(rubros ?? []).map((r: any) => {
@@ -162,7 +164,7 @@ export default async function Tablero({ searchParams }: { searchParams: Promise<
                     <InsigniaRubro icono={r.icono} color={r.color} />
                     <span className="min-w-0">
                       <span className="block text-sm font-semibold leading-tight sm:truncate">{r.nombre}</span>
-                      <span className="block text-xs text-muted tabular-nums">{n} {n === 1 ? "publicación" : "publicaciones"}</span>
+                      <span className="block font-mono text-[11px] uppercase tracking-wide text-muted tabular-nums">{n} {n === 1 ? "aviso" : "avisos"}</span>
                     </span>
                     <ArrowRight className="ml-auto hidden h-4 w-4 shrink-0 text-muted opacity-0 sm:block transition-opacity group-hover:opacity-100" aria-hidden />
                   </Link>
@@ -175,9 +177,9 @@ export default async function Tablero({ searchParams }: { searchParams: Promise<
 
       {/* ---------- Tablero ---------- */}
       <section id="tablero" aria-labelledby="h-tablero" className="container-page scroll-mt-20 py-12">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <div className="flex flex-col gap-4 border-b border-fg pb-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <h2 id="h-tablero" className="flex items-center gap-3 text-xl font-semibold tracking-tight sm:text-2xl">
+            <h2 id="h-tablero" className="titulo flex items-center gap-3 text-3xl sm:text-4xl">
               {rubroActual && <InsigniaRubro icono={(rubroActual as any).icono} color={(rubroActual as any).color} size="sm" />}
               {q ? <>Resultados para «{q}»</> : rubroActual ? rubroActual.nombre : "Últimas publicaciones"}
             </h2>
@@ -188,7 +190,7 @@ export default async function Tablero({ searchParams }: { searchParams: Promise<
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
-            <div className="flex items-center gap-0.5 rounded-full border border-line bg-surface p-1" role="group" aria-label="Tipo de publicación">
+            <div className="flex items-center gap-0.5 rounded-[3px] border border-fg bg-surface p-0.5" role="group" aria-label="Tipo de publicación">
               {[{ v: undefined, l: "Todo" }, { v: "ofrezco", l: "Ofrecen" }, { v: "busco", l: "Buscan" }].map((t) => (
                 <Link key={t.l} href={urlCon(sp, { tipo: t.v, pagina: undefined })} className="tab min-h-8"
                   aria-current={sp.tipo === t.v ? "page" : undefined}>{t.l}</Link>
@@ -222,7 +224,7 @@ export default async function Tablero({ searchParams }: { searchParams: Promise<
           !error && (
             <div className="card mt-6 flex flex-col items-center gap-3 border-dashed px-6 py-16 text-center">
               <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-accent-soft text-[var(--accent)]"><Search className="h-6 w-6" aria-hidden /></span>
-              <p className="text-lg font-semibold">No hay publicaciones con esos filtros.</p>
+              <p className="titulo text-3xl">No hay avisos con esos filtros.</p>
               <p className="max-w-sm text-sm text-muted">Probá con otras palabras o publicá lo que estás buscando: quien lo tenga te va a encontrar.</p>
             </div>
           )
@@ -239,14 +241,14 @@ export default async function Tablero({ searchParams }: { searchParams: Promise<
 
       {/* ---------- Llamado a publicar ---------- */}
       <section className="container-page">
-        <div className="relative overflow-hidden rounded-3xl bg-ink px-6 py-10 text-ink-fg sm:px-12 sm:py-14">
-          <div aria-hidden className="absolute -right-24 -top-24 h-72 w-72 rounded-full opacity-30 blur-2xl" style={{ background: "var(--accent)" }} />
+        <div className="relative overflow-hidden rounded-[4px] bg-ink px-6 py-10 text-ink-fg sm:px-12 sm:py-14">
+          <div aria-hidden className="bg-puntos absolute inset-y-0 right-0 w-1/3 opacity-30 [mask-image:linear-gradient(to_left,#000,transparent)]" />
           <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
             <div className="max-w-xl">
-              <h2 className="text-2xl font-semibold tracking-tight text-balance sm:text-3xl">¿Tenés algo para ofrecer o estás buscando algo?</h2>
+              <h2 className="titulo text-3xl text-balance sm:text-5xl">¿Tenés algo para ofrecer o estás <span className="texto-resaltado">buscando</span> algo?</h2>
               <p className="mt-2 text-ink-fg/70">Publicar es gratis. Quien lo necesite o lo tenga te contacta directamente.</p>
             </div>
-            <Link href="/publicar" className="btn btn-accent min-h-12 shrink-0 px-6 text-base"><Plus className="h-4 w-4" strokeWidth={2.4} aria-hidden />Publicar ahora</Link>
+            <Link href="/publicar" className="btn min-h-12 shrink-0 border-[var(--mark)] bg-[var(--mark)] px-6 text-base font-semibold text-[var(--mark-fg)] hover:!bg-[var(--mark)] hover:opacity-90"><Plus className="h-4 w-4" strokeWidth={2.4} aria-hidden />Publicar aviso</Link>
           </div>
         </div>
       </section>

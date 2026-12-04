@@ -25,7 +25,7 @@ export default async function Page() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="eyebrow">Tu cuenta</p>
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight">Mis publicaciones</h1>
+          <h1 className="mt-2 text-4xl sm:text-5xl">Mis publicaciones</h1>
         </div>
         <Link href="/publicar" className="btn btn-primary">Nueva publicación</Link>
       </div>

@@ -57,8 +57,7 @@ export default function TarjetaPublicacion({ p }: { p: PubResumen }) {
         ) : (
           <div className="absolute inset-0 flex items-center justify-center">
             <IconoRubro icono={p.rubros?.icono} className="h-12 w-12 opacity-80 sm:h-16 sm:w-16 transition-transform duration-500 group-hover:scale-110" strokeWidth={1.3} />
-            <span aria-hidden className="absolute -bottom-6 -right-6 h-28 w-28 rounded-full bg-current opacity-[0.07]" />
-            <span aria-hidden className="absolute -left-4 -top-8 h-20 w-20 rounded-full bg-current opacity-[0.05]" />
+            <span aria-hidden className="bg-puntos absolute inset-0 opacity-40 [mask-image:linear-gradient(135deg,transparent_35%,#000)]" />
           </div>
         )}
         <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
@@ -68,17 +67,17 @@ export default function TarjetaPublicacion({ p }: { p: PubResumen }) {
       </div>
 
       <div className="flex flex-1 flex-col gap-2.5 p-4 sm:p-5">
-        <p className="flex items-center gap-1.5 text-xs font-medium" style={{ color: estilo.color }}>
+        <p className="flex items-center gap-1.5 font-mono text-[11px] font-medium uppercase tracking-wide" style={{ color: estilo.color }}>
           <IconoRubro icono={p.rubros?.icono} className="h-3.5 w-3.5" />
           {p.rubros?.nombre}
         </p>
-        <h2 className="text-[17px] font-semibold leading-snug tracking-tight">
+        <h2 className="text-[17px] font-semibold leading-snug">
           <Link href={`/publicacion/${p.id}`} className="after:absolute after:inset-0 focus-visible:outline-none">
             {p.titulo}
           </Link>
         </h2>
         <p className="line-clamp-2 text-sm leading-6 text-muted">{p.descripcion}</p>
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] uppercase tracking-wide text-muted">
           <span className="inline-flex items-center gap-1"><MapPin className="h-3.5 w-3.5" aria-hidden />{zona(p.barrio, p.ciudad)}</span>
           {(p.fecha_desde || p.fecha_hasta) && (
             <span className="inline-flex items-center gap-1 tabular-nums">
@@ -86,7 +85,7 @@ export default function TarjetaPublicacion({ p }: { p: PubResumen }) {
             </span>
           )}
         </div>
-        <div className="mt-auto flex items-center justify-between gap-3 border-t border-line pt-3.5">
+        <div className="mt-auto flex items-center justify-between gap-3 border-t border-dashed border-line-strong pt-3.5">
           <div className="flex min-w-0 items-center gap-2">
             <Avatar nombre={autor} />
             <div className="min-w-0 leading-tight">
@@ -94,7 +93,7 @@ export default function TarjetaPublicacion({ p }: { p: PubResumen }) {
               <p className="inline-flex items-center gap-1 text-[11px] text-muted"><Clock className="h-3 w-3" aria-hidden />{haceCuanto(p.created_at)}</p>
             </div>
           </div>
-          <p className="shrink-0 text-lg font-semibold tracking-tight tabular-nums">
+          <p className="shrink-0 text-lg font-bold tabular-nums">
             {formatoPrecio(p.precio, p.moneda, p.a_convenir)}
           </p>
         </div>

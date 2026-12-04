@@ -84,23 +84,23 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
           <header className="flex flex-col gap-3">
             <div className="flex flex-wrap items-center gap-2">
               <ChipTipo tipo={p.tipo as TipoPublicacion} />
-              <span className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium" style={estiloRubro(p.rubros?.color)}>
+              <span className="inline-flex items-center gap-1.5 rounded-[3px] px-2 py-0.5 font-mono text-[11px] font-medium uppercase tracking-wide" style={estiloRubro(p.rubros?.color)}>
                 <IconoRubro icono={p.rubros?.icono} className="h-3.5 w-3.5" />{p.rubros?.nombre}
               </span>
               <BadgeEstado estado={p.estado} fechaHasta={p.fecha_hasta} />
             </div>
-            <h1 className="text-3xl font-semibold leading-[1.1] tracking-[-0.03em] text-balance sm:text-[2.6rem]">{p.titulo}</h1>
+            <h1 className="text-4xl leading-[1.05] text-balance sm:text-6xl">{p.titulo}</h1>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted">
               <span className="inline-flex items-center gap-1"><MapPin className="h-4 w-4" aria-hidden />{zona(p.barrio, p.ciudad)}</span>
               <span className="inline-flex items-center gap-1"><Clock className="h-4 w-4" aria-hidden />Publicado {haceCuanto(p.created_at)}</span>
             </div>
-            <p className="text-3xl font-semibold tracking-tight tabular-nums">{formatoPrecio(p.precio === null ? null : Number(p.precio), p.moneda, p.a_convenir)}</p>
+            <p className="text-3xl font-bold tabular-nums">{formatoPrecio(p.precio === null ? null : Number(p.precio), p.moneda, p.a_convenir)}</p>
           </header>
 
           {fotos.length > 0 ? <Galeria fotos={fotos} titulo={p.titulo} /> : (
-            <div className="relative flex aspect-[16/7] items-center justify-center overflow-hidden rounded-2xl" style={estiloRubro(p.rubros?.color)}>
+            <div className="relative flex aspect-[16/7] items-center justify-center overflow-hidden rounded-[3px]" style={estiloRubro(p.rubros?.color)}>
               <IconoRubro icono={p.rubros?.icono} className="h-20 w-20 opacity-80" strokeWidth={1.2} />
-              <span aria-hidden className="absolute -bottom-10 -right-10 h-48 w-48 rounded-full bg-current opacity-[0.07]" />
+              <span aria-hidden className="bg-puntos absolute inset-0 opacity-40 [mask-image:linear-gradient(135deg,transparent_35%,#000)]" />
             </div>
           )}
 

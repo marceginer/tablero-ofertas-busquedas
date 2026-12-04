@@ -21,7 +21,7 @@ export default async function Page() {
   return (
     <div className="container-page max-w-3xl py-12">
       <p className="eyebrow">Ayuda</p>
-      <h1 className="mt-2 text-3xl font-semibold tracking-tight">Centro de ayuda</h1>
+      <h1 className="mt-2 text-4xl sm:text-5xl">Centro de ayuda</h1>
       <a href="/manual-usuario.pdf" target="_blank" rel="noopener" className="card mt-8 flex items-center justify-between gap-4 p-5 hover:bg-subtle">
         <div>
           <p className="font-semibold">Manual de usuario (PDF)</p>

@@ -5,7 +5,7 @@ export async function getRubrosConAtributos(soloActivos = true): Promise<RubroCo
   const supabase = await createClient();
   let q = supabase
     .from("rubros")
-    .select("id, nombre, icono, color, activo, rubro_atributos(modo, orden, atributos(id, codigo, etiqueta, tipo, opciones, unidad, ayuda))")
+    .select("id, nombre, icono, color, campos, activo, rubro_atributos(modo, orden, atributos(id, codigo, etiqueta, tipo, opciones, unidad, ayuda))")
     .order("orden")
     .order("nombre");
   if (soloActivos) q = q.eq("activo", true);
@@ -14,6 +14,7 @@ export async function getRubrosConAtributos(soloActivos = true): Promise<RubroCo
     id: r.id,
     nombre: r.nombre,
     icono: r.icono,
+    campos: r.campos ?? {},
     color: r.color,
     activo: r.activo,
     atributos: (r.rubro_atributos ?? [])

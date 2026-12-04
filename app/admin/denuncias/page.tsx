@@ -15,7 +15,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ v
   return (
     <div>
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <h1 className="text-3xl font-semibold tracking-tight">Denuncias</h1>
+        <h1 className="text-4xl sm:text-5xl">Denuncias</h1>
         <Link href={ver === "todas" ? "/admin/denuncias" : "/admin/denuncias?ver=todas"} className="link text-sm">
           {ver === "todas" ? "Ver solo pendientes" : "Ver también resueltas"}
         </Link>

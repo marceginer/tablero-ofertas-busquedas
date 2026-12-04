@@ -21,14 +21,14 @@ export default function MenuMovil({ enlaces, logueado }: { enlaces: { href: stri
             {enlaces.map((e) => (
               <li key={e.href}>
                 <Link href={e.href} aria-current={path === e.href ? "page" : undefined}
-                  className="block rounded-xl px-3 py-3 text-base hover:bg-subtle aria-[current=page]:font-semibold">{e.label}</Link>
+                  className="block rounded-[3px] px-3 py-3 text-base hover:bg-subtle aria-[current=page]:font-semibold">{e.label}</Link>
               </li>
             ))}
             <li className="mt-1 border-t border-line pt-1">
               {logueado ? (
-                <form action={salir}><button className="w-full rounded-xl px-3 py-3 text-left text-base text-muted hover:bg-subtle">Salir</button></form>
+                <form action={salir}><button className="w-full rounded-[3px] px-3 py-3 text-left text-base text-muted hover:bg-subtle">Salir</button></form>
               ) : (
-                <Link href="/ingresar" className="block rounded-xl px-3 py-3 text-base font-medium hover:bg-subtle">Ingresar</Link>
+                <Link href="/ingresar" className="block rounded-[3px] px-3 py-3 text-base font-medium hover:bg-subtle">Ingresar</Link>
               )}
             </li>
           </ul>

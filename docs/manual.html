@@ -21,7 +21,7 @@ th, td { border: 1px solid #ddd; padding: 4pt 6pt; text-align: left; vertical-al
 </style></head><body>
 
 <section class="portada">
-  <div><p class="eyebrow">Manual de usuario · Versión 1.3 · Diciembre 2026</p>
+  <div><p class="eyebrow">Manual de usuario · Versión 1.5 · Diciembre 2026</p>
   <h1>Tablero de Ofertas<br>y Búsquedas</h1>
   <p style="font-size:13pt;color:#555;max-width:120mm">Guía para usuarios y administradores: registro, búsqueda, publicaciones, contacto entre usuarios y gestión de rubros.</p></div>
   <div>
@@ -65,7 +65,7 @@ th, td { border: 1px solid #ddd; padding: 4pt 6pt; text-align: left; vertical-al
 <section class="cap">
 <h2>3. Buscar en el tablero</h2>
 <ul>
-<li><strong>Portada:</strong> muestra la cantidad de publicaciones activas (cuántas ofrecen y cuántas buscan), las últimas publicaciones y los mosaicos «Explorá por rubro» con la cantidad de publicaciones de cada uno.</li>
+<li><strong>Portada:</strong> muestra la fecha, la cantidad de avisos activos (cuántos ofrecen y cuántos buscan), la columna «Últimos avisos» y los mosaicos «Explorá por rubro» con la cantidad de publicaciones de cada uno.</li>
 <li><strong>Palabras clave:</strong> se buscan en el título y la descripción («cabaña pileta», «Corolla»). Admite comillas para frases exactas y el signo menos para excluir (<em>auto -usado</em>).</li>
 <li><strong>Ciudad:</strong> filtra por coincidencia parcial.</li>
 <li><strong>Rubros:</strong> tocá un mosaico de «Explorá por rubro»; dentro de una búsqueda, usá la fila de rubros con íconos.</li>
@@ -87,9 +87,9 @@ th, td { border: 1px solid #ddd; padding: 4pt 6pt; text-align: left; vertical-al
 <section class="cap">
 <h2>5. Publicar</h2>
 <ol>
-<li>Tocá <strong>Publicar</strong> (botón naranja arriba a la derecha).</li>
+<li>Tocá <strong>Publicar</strong> (botón azul arriba a la derecha).</li>
 <li><strong>1 · Qué publicás:</strong> elegí Ofrezco o Busco, tocá el mosaico del rubro y completá título y descripción.</li>
-<li><strong>2 · Detalles:</strong> aparecen los campos que el administrador definió para ese rubro. Los marcados con <strong>*</strong> son obligatorios. Ejemplo en Automotores: marca, modelo, año, kilometraje y combustible son obligatorios; color, puertas, transmisión y condición, opcionales.</li>
+<li><strong>2 · Detalles:</strong> aparecen los campos que el administrador definió para ese rubro. Los marcados con <strong>*</strong> son obligatorios. Qué campos aparecen (incluidos precio, fechas, zona y fotos) y cuáles son obligatorios lo define el administrador para cada rubro. Ejemplo en Automotores: marca, modelo, año, kilometraje y combustible son obligatorios; color, puertas, transmisión y condición, opcionales.</li>
 <li><strong>3 · Precio, fechas y zona:</strong> precio y moneda, o marcá «A convenir». Fechas desde/hasta opcionales: pasada la fecha «hasta», la publicación figura como <em>Vencida</em>. Ciudad y barrio se completan con los de tu perfil. <strong>Si publicás «Busco»</strong>, el presupuesto, la ciudad y el barrio son opcionales: sin presupuesto figura «A convenir» y sin zona figura «Cualquier zona». En «Ofrezco», precio (o «A convenir») y ciudad son obligatorios.</li>
 <li><strong>4 · Fotos:</strong> hasta 5 (JPG, PNG o WebP). Se reducen y comprimen automáticamente antes de subir.</li>
 <li>Tocá <strong>Publicar</strong>.</li>
@@ -136,8 +136,10 @@ th, td { border: 1px solid #ddd; padding: 4pt 6pt; text-align: left; vertical-al
 </section>
 
 <section class="cap">
+<h3>Campos generales de un rubro</h3>
+<p>Precio, Fecha desde, Fecha hasta, Ciudad, Barrio y Fotos se configuran por rubro con <strong>Obligatorio</strong>, <strong>Opcional</strong> o <strong>No mostrar</strong>. «No mostrar» oculta el campo del formulario; «Obligatorio» impide publicar sin completarlo (Fotos obligatorio = al menos una foto). Título, descripción, tipo y rubro son siempre obligatorios. En «Busco», precio, ciudad y barrio nunca se exigen aunque estén marcados como obligatorios.</p>
 <h3>Atributos de un rubro</h3>
-<p>Para cada atributo del catálogo elegí: <strong>No corresponde</strong> (no aparece), <strong>Opcional</strong> u <strong>Obligatorio</strong>. Se guarda al instante y la base de datos valida cada publicación contra esta configuración.</p>
+<p>Para cada atributo del catálogo elegí: <strong>No mostrar</strong> (no aparece), <strong>Opcional</strong> u <strong>Obligatorio</strong>. Se guarda al instante y la base de datos valida cada publicación contra esta configuración.</p>
 <figure><img src="jpg/12-admin-rubro-atributos.jpg" style="width:72%"><figcaption>Configuración de atributos para Automotores.</figcaption></figure>
 </section>
 

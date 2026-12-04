@@ -155,3 +155,16 @@ export async function guardarConfig(_: R, fd: FormData): Promise<R> {
   revalidatePath("/", "layout");
   return { ok: "Configuración guardada." };
 }
+
+export async function configurarCampo(rubroId: number, campo: string, modo: string): Promise<R> {
+  if (!["precio", "fecha_desde", "fecha_hasta", "ciudad", "barrio", "fotos"].includes(campo)) return { error: "Campo inválido." };
+  if (!["obligatorio", "opcional", "no"].includes(modo)) return { error: "Modo inválido." };
+  const sb = await admin();
+  const { data, error: e1 } = await sb.from("rubros").select("campos").eq("id", rubroId).single();
+  if (e1 || !data) return { error: errorAmigable(e1?.message) };
+  const { error } = await sb.from("rubros").update({ campos: { ...(data.campos ?? {}), [campo]: modo } }).eq("id", rubroId);
+  if (error) return { error: errorAmigable(error.message) };
+  revalidatePath(`/admin/rubros/${rubroId}`);
+  revalidatePath("/publicar");
+  return { ok: "Guardado." };
+}

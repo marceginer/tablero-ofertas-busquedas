@@ -10,7 +10,7 @@ export default async function Page() {
   return (
     <article className="container-page max-w-3xl py-12 prose-legal">
       <p className="eyebrow">Legal</p>
-      <h1 className="mt-2 text-3xl font-semibold tracking-tight">Política de privacidad</h1>
+      <h1 className="mt-2 text-4xl sm:text-5xl">Política de privacidad</h1>
       <p className="mt-4">Responsable del tratamiento: <strong className="text-fg">{c.titular}</strong> ({c.pais}). Contacto: {contacto}.</p>
 
       <h2>1. Qué datos recolectamos</h2>

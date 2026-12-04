@@ -13,7 +13,7 @@ export default async function Page() {
   return (
     <div className="container-page max-w-3xl py-10">
       <p className="eyebrow">Nueva publicación</p>
-      <h1 className="mt-2 text-3xl font-semibold tracking-tight">¿Qué tenés o qué buscás?</h1>
+      <h1 className="mt-2 text-4xl sm:text-5xl">¿Qué tenés o qué buscás?</h1>
       <p className="mt-2 text-sm text-muted">Los campos dependen del rubro que elijas. Los marcados con * son obligatorios.</p>
       <div className="mt-8">
         <FormPublicacion rubros={rubros} userId={user.id}

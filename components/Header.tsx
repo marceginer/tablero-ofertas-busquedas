@@ -22,7 +22,7 @@ export default async function Header({ config }: { config: SiteConfig }) {
       <div className="container-page flex h-16 items-center gap-4">
         <Link href="/" className="flex min-w-0 items-center gap-2.5 font-semibold tracking-tight">
           {config.logo_url ? (
-            <Image src={config.logo_url} alt={`Logo de ${config.titulo}`} width={32} height={32} className="h-8 w-8 rounded-lg object-contain" unoptimized />
+            <Image src={config.logo_url} alt={`Logo de ${config.titulo}`} width={32} height={32} className="h-8 w-8 rounded-[3px] object-contain" unoptimized />
           ) : (
             <Marca />
           )}
@@ -30,17 +30,17 @@ export default async function Header({ config }: { config: SiteConfig }) {
         </Link>
         <nav aria-label="Principal" className="ml-auto hidden items-center gap-0.5 md:flex">
           {enlaces.map((e) => (
-            <Link key={e.href} href={e.href} className="rounded-full px-3 py-2 text-sm text-muted transition-colors hover:bg-subtle hover:text-fg">
+            <Link key={e.href} href={e.href} className="rounded-[3px] px-3 py-2 text-sm text-muted transition-colors hover:bg-subtle hover:text-fg">
               {e.label}
             </Link>
           ))}
           {user ? (
             <form action={salir} className="ml-1 flex items-center gap-2 border-l border-line pl-3">
               <Avatar nombre={nombre} />
-              <button className="rounded-full px-2 py-2 text-sm text-muted hover:text-fg">Salir</button>
+              <button className="rounded-[3px] px-2 py-2 text-sm text-muted hover:text-fg">Salir</button>
             </form>
           ) : (
-            <Link href="/ingresar" className="rounded-full px-3 py-2 text-sm text-muted hover:bg-subtle hover:text-fg">Ingresar</Link>
+            <Link href="/ingresar" className="rounded-[3px] px-3 py-2 text-sm text-muted hover:bg-subtle hover:text-fg">Ingresar</Link>
           )}
           <Link href="/publicar" className="btn btn-accent ml-2"><Plus className="h-4 w-4" strokeWidth={2.4} aria-hidden />Publicar</Link>
         </nav>

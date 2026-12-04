@@ -3,7 +3,7 @@ import { useState, useTransition } from "react";
 import { configurarAtributo } from "@/app/acciones/admin";
 
 const MODOS = [
-  { v: "no", l: "No corresponde" },
+  { v: "no", l: "No mostrar" },
   { v: "opcional", l: "Opcional" },
   { v: "obligatorio", l: "Obligatorio" },
 ];
@@ -31,7 +31,7 @@ export default function MatrizAtributos({ rubroId, atributos, modos }: {
                 <p className="font-medium">{a.etiqueta}{a.unidad ? ` (${a.unidad})` : ""}</p>
                 <p className="font-mono text-xs text-muted">{a.codigo} · {a.tipo}</p>
               </div>
-              <div role="radiogroup" aria-label={`Modo de ${a.etiqueta}`} className="flex shrink-0 rounded-lg border border-line p-0.5">
+              <div role="radiogroup" aria-label={`Modo de ${a.etiqueta}`} className="flex shrink-0 rounded-[3px] border border-line p-0.5">
                 {MODOS.map((m) => (
                   <button key={m.v} type="button" role="radio" aria-checked={actual === m.v} aria-pressed={actual === m.v}
                     className="tab min-h-8 text-xs" disabled={pend}
