@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { MapPin, Clock, CalendarRange } from "lucide-react";
-import { estadoEfectivo, formatoPrecio, formatoFecha, haceCuanto } from "@/lib/formato";
+import { estadoEfectivo, formatoPrecio, formatoFecha, haceCuanto, zona } from "@/lib/formato";
 import { IconoRubro, estiloRubro } from "@/lib/rubro-visual";
 import Avatar from "./Avatar";
 import type { Estado, TipoPublicacion } from "@/lib/types";
@@ -79,7 +79,7 @@ export default function TarjetaPublicacion({ p }: { p: PubResumen }) {
         </h2>
         <p className="line-clamp-2 text-sm leading-6 text-muted">{p.descripcion}</p>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
-          <span className="inline-flex items-center gap-1"><MapPin className="h-3.5 w-3.5" aria-hidden />{[p.barrio, p.ciudad].filter(Boolean).join(", ")}</span>
+          <span className="inline-flex items-center gap-1"><MapPin className="h-3.5 w-3.5" aria-hidden />{zona(p.barrio, p.ciudad)}</span>
           {(p.fecha_desde || p.fecha_hasta) && (
             <span className="inline-flex items-center gap-1 tabular-nums">
               <CalendarRange className="h-3.5 w-3.5" aria-hidden />{formatoFecha(p.fecha_desde) || "…"} – {formatoFecha(p.fecha_hasta) || "…"}

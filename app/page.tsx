@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Search, MapPin, ArrowRight, Plus } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { getConfig } from "@/lib/config";
-import { hoyISO, formatoPrecio } from "@/lib/formato";
+import { hoyISO, formatoPrecio, zona } from "@/lib/formato";
 import { InsigniaRubro, IconoRubro, estiloRubro } from "@/lib/rubro-visual";
 import TarjetaPublicacion, { ChipTipo, type PubResumen } from "@/components/TarjetaPublicacion";
 
@@ -135,7 +135,7 @@ export default async function Tablero({ searchParams }: { searchParams: Promise<
                     </div>
                     <p className="mt-3 line-clamp-2 font-semibold leading-snug">{p.titulo}</p>
                     <div className="mt-3 flex items-center justify-between text-xs text-muted">
-                      <span className="truncate">{p.ciudad}</span>
+                      <span className="truncate">{zona(null, p.ciudad)}</span>
                       <span className="text-sm font-semibold text-fg tabular-nums">{formatoPrecio(p.precio, p.moneda, p.a_convenir)}</span>
                     </div>
                   </div>

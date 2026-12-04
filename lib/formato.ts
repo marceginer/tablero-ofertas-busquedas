@@ -60,3 +60,8 @@ export function haceCuanto(iso: string) {
 export function iniciales(nombre: string) {
   return nombre.trim().split(/\s+/).slice(0, 2).map((p) => p[0]?.toUpperCase() ?? "").join("") || "?";
 }
+
+/** Zona aproximada para mostrar; las búsquedas pueden no tener ciudad ni barrio. */
+export function zona(barrio?: string | null, ciudad?: string | null) {
+  return [barrio, ciudad].map((x) => (x ?? "").trim()).filter(Boolean).join(", ") || "Cualquier zona";
+}

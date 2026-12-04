@@ -9,6 +9,7 @@ const faq = [
   { p: "¿Por qué no veo el teléfono de quien publicó?", r: "Los datos de contacto solo se muestran a usuarios con sesión iniciada. Así evitamos que los copien robots." },
   { p: "¿Cómo busco algo?", r: "En el tablero, escribí palabras clave (se buscan en el título y la descripción), filtrá por rubro, por ciudad o por «Ofrecen / Buscan»." },
   { p: "¿Cómo publico?", r: "Tocá «Publicar», elegí si ofrecés o buscás, el rubro y completá los campos. Los campos marcados con * son obligatorios para ese rubro. Podés subir hasta 5 fotos." },
+  { p: "¿Es obligatorio poner precio y zona?", r: "En «Ofrezco», sí: precio (o «A convenir») y ciudad. En «Busco» son opcionales: si no indicás presupuesto figura «A convenir» y si no indicás zona figura «Cualquier zona»." },
   { p: "¿Cómo marco algo como vendido o reservado?", r: "En «Mis publicaciones» o en la publicación, cambiá el estado en el selector. Solo vos podés hacerlo." },
   { p: "¿Qué significa «Vencido»?", r: "La fecha «hasta» ya pasó. Editá la publicación para extenderla." },
   { p: "¿Puedo borrar una publicación?", r: "Sí, solo quien la publicó. Se borran también sus fotos." },

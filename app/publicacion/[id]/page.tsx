@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { cache } from "react";
 import { createClient } from "@/lib/supabase/server";
 import { getSesion } from "@/lib/config";
-import { formatoFecha, formatoPrecio, valorAtributo, estadoEfectivo, haceCuanto } from "@/lib/formato";
+import { formatoFecha, formatoPrecio, valorAtributo, estadoEfectivo, haceCuanto, zona } from "@/lib/formato";
 import Galeria from "@/components/Galeria";
 import Avatar from "@/components/Avatar";
 import { InsigniaRubro, IconoRubro, estiloRubro } from "@/lib/rubro-visual";
@@ -91,7 +91,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
             </div>
             <h1 className="text-3xl font-semibold leading-[1.1] tracking-[-0.03em] text-balance sm:text-[2.6rem]">{p.titulo}</h1>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted">
-              <span className="inline-flex items-center gap-1"><MapPin className="h-4 w-4" aria-hidden />{[p.barrio, p.ciudad].filter(Boolean).join(", ")}</span>
+              <span className="inline-flex items-center gap-1"><MapPin className="h-4 w-4" aria-hidden />{zona(p.barrio, p.ciudad)}</span>
               <span className="inline-flex items-center gap-1"><Clock className="h-4 w-4" aria-hidden />Publicado {haceCuanto(p.created_at)}</span>
             </div>
             <p className="text-3xl font-semibold tracking-tight tabular-nums">{formatoPrecio(p.precio === null ? null : Number(p.precio), p.moneda, p.a_convenir)}</p>
@@ -128,7 +128,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
               <Avatar nombre={autor ?? ""} size="md" />
               <div className="min-w-0">
                 <p className="truncate font-semibold">{autor}</p>
-                <p className="text-sm text-muted">{[p.barrio, p.ciudad].filter(Boolean).join(", ")}</p>
+                <p className="text-sm text-muted">{[p.perfiles?.barrio, p.perfiles?.ciudad].filter(Boolean).join(", ")}</p>
               </div>
             </div>
             <p className="mt-3 text-xs text-muted">Publicado el {formatoFecha(p.created_at)}</p>

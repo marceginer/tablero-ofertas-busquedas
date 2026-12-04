@@ -47,6 +47,7 @@ export default function FormPublicacion({ rubros, inicial, defectos, userId }: {
   const [aBorrar, setABorrar] = useState<{ id: number; path: string }[]>([]);
   const [nuevas, setNuevas] = useState<{ file: File; url: string }[]>([]);
   const fileRef = useRef<HTMLInputElement>(null);
+  const esBusco = tipo === "busco";
   const rubro = useMemo(() => rubros.find((r) => r.id === rubroId), [rubros, rubroId]);
   const totalFotos = fotosExistentes.length + nuevas.length;
   const attr = (c: string) => inicial?.atributos?.[c];
@@ -191,8 +192,8 @@ export default function FormPublicacion({ rubros, inicial, defectos, userId }: {
         <legend className="float-left mb-1 flex w-full items-center gap-2 text-base font-semibold"><span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-fg text-xs text-bg">{rubro && rubro.atributos.length ? 3 : 2}</span>Precio, fechas y zona</legend>
         <div className="grid gap-4 sm:grid-cols-[1fr_120px]">
           <div>
-            <label htmlFor="precio" className="label">Precio</label>
-            <input id="precio" name="precio" inputMode="decimal" disabled={aConvenir} required={!aConvenir}
+            <label htmlFor="precio" className="label">{esBusco ? "Presupuesto" : "Precio"} {esBusco && <span className="font-normal text-muted">(opcional)</span>}</label>
+            <input id="precio" name="precio" inputMode="decimal" disabled={aConvenir} required={!aConvenir && !esBusco}
               defaultValue={inicial?.precio ?? ""} className="input font-mono tabular-nums" placeholder="0" />
           </div>
           <div>
@@ -219,15 +220,15 @@ export default function FormPublicacion({ rubros, inicial, defectos, userId }: {
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label htmlFor="ciudad" className="label">Ciudad</label>
-            <input id="ciudad" name="ciudad" required minLength={2} maxLength={80} defaultValue={inicial?.ciudad ?? defectos.ciudad} className="input" />
+            <label htmlFor="ciudad" className="label">Ciudad {esBusco && <span className="font-normal text-muted">(opcional)</span>}</label>
+            <input id="ciudad" name="ciudad" required={!esBusco} minLength={esBusco ? undefined : 2} maxLength={80} defaultValue={inicial?.ciudad ?? defectos.ciudad} className="input" />
           </div>
           <div>
-            <label htmlFor="barrio" className="label">Barrio</label>
+            <label htmlFor="barrio" className="label">Barrio <span className="font-normal text-muted">(opcional)</span></label>
             <input id="barrio" name="barrio" maxLength={80} defaultValue={inicial?.barrio ?? defectos.barrio} className="input" />
           </div>
         </div>
-        <p className="hint -mt-2">No publiques tu dirección exacta. Acordala por privado con quien te contacte.</p>
+        <p className="hint -mt-2">{esBusco ? "Si no importa la zona, dejá ciudad y barrio vacíos: se mostrará «Cualquier zona». " : ""}No publiques tu dirección exacta. Acordala por privado con quien te contacte.</p>
         {inicial && (
           <div>
             <label htmlFor="estado" className="label">Estado</label>

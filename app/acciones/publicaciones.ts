@@ -21,7 +21,7 @@ const schema = z.object({
   estado: z.enum(ESTADOS.map((e) => e.valor) as [string, ...string[]]).default("disponible"),
   fecha_desde: fecha,
   fecha_hasta: fecha,
-  ciudad: z.string().trim().min(2, "Ingresá la ciudad.").max(80),
+  ciudad: z.string().trim().max(80).default(""),
   barrio: z.string().trim().max(80).default(""),
 });
 
@@ -32,10 +32,15 @@ async function leer(fd: FormData) {
   const d = p.data;
   const aConvenir = d.a_convenir === "on";
   let precio: number | null = null;
-  if (!aConvenir) {
-    const n = Number((d.precio ?? "").replace(/\./g, "").replace(",", "."));
-    if (!d.precio || !Number.isFinite(n) || n < 0) return { error: "Ingresá un precio válido o marcá «A convenir»." } as const;
+  const esBusco = d.tipo === "busco";
+  // En "busco" precio, ciudad y barrio son opcionales.
+  if (!esBusco && d.ciudad.length < 2) return { error: "Ingresá la ciudad." } as const;
+  if (!aConvenir && d.precio) {
+    const n = Number(d.precio.replace(/\./g, "").replace(",", "."));
+    if (!Number.isFinite(n) || n < 0) return { error: "El precio debe ser un número válido." } as const;
     precio = n;
+  } else if (!aConvenir && !esBusco) {
+    return { error: "Ingresá un precio o marcá «A convenir»." } as const;
   }
   if (d.fecha_desde && d.fecha_hasta && d.fecha_hasta < d.fecha_desde)
     return { error: "La fecha «hasta» no puede ser anterior a «desde»." } as const;
