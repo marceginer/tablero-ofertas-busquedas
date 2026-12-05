@@ -17,7 +17,7 @@ const cargar = cache(async (id: number) => {
   const supabase = await createClient();
   const { data } = await supabase
     .from("publicaciones")
-    .select("*, rubros(id, nombre, icono, color, rubro_atributos(orden, atributos(codigo, etiqueta, tipo, unidad))), perfiles(id, nombre, nombre_negocio, ciudad, barrio), publicacion_fotos(path, orden)")
+    .select("*, rubros(id, nombre, icono, color, campos, rubro_atributos(orden, atributos(codigo, etiqueta, tipo, unidad))), perfiles(id, nombre, nombre_negocio, ciudad, barrio), publicacion_fotos(path, orden)")
     .eq("id", id)
     .maybeSingle();
   return data as any;
@@ -73,6 +73,12 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
         </Link>
       </nav>
 
+      {esDueno && p.rubros?.campos?.fotos === "obligatorio" && fotos.length === 0 && (
+        <p className="alert mb-6 border-warning text-warning">
+          Este aviso <strong>no se muestra en el tablero</strong> porque el rubro {p.rubros?.nombre} requiere al menos una foto.{" "}
+          <Link href={`/publicacion/${p.id}/editar`} className="link">Agregá una foto</Link> para publicarlo.
+        </p>
+      )}
       {p.oculta && (
         <p className="alert mb-6 border-warning text-warning">
           Esta publicación fue ocultada por un administrador{p.motivo_ocultamiento ? `: ${p.motivo_ocultamiento}` : "."} Solo vos y los administradores la ven.

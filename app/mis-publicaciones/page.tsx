@@ -15,7 +15,7 @@ export default async function Page() {
   const supabase = await createClient();
   const { data } = await supabase
     .from("publicaciones")
-    .select("id, tipo, titulo, precio, moneda, a_convenir, estado, fecha_hasta, oculta, created_at, rubros(nombre)")
+    .select("id, tipo, titulo, precio, moneda, a_convenir, estado, fecha_hasta, oculta, created_at, rubros(nombre, campos), publicacion_fotos(count)")
     .eq("user_id", user.id)
     .order("created_at", { ascending: false });
   const pubs = (data ?? []) as any[];
@@ -44,6 +44,7 @@ export default async function Page() {
                   <span className="eyebrow">{p.rubros?.nombre}</span>
                   <BadgeEstado estado={p.estado} fechaHasta={p.fecha_hasta} />
                   {p.oculta && <span className="badge border-warning text-warning">Oculta por moderación</span>}
+                  {p.rubros?.campos?.fotos === "obligatorio" && !(p.publicacion_fotos?.[0]?.count > 0) && <span className="badge border-warning text-warning">Sin foto: no visible</span>}
                 </div>
                 <Link href={`/publicacion/${p.id}`} className="mt-1 block truncate font-medium hover:underline">{p.titulo}</Link>
                 <p className="text-xs text-muted">
